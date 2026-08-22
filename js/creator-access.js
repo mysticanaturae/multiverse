@@ -1,6 +1,6 @@
-/* =========================================================
-   BLINKITA CREATOR ACCESS ENGINE™
-   PUBLIC MULTIVERSE → CREATOR SPACE
+﻿/* =========================================================
+   BLINKITA CREATOR ACCESS ENGINEâ„˘
+   PUBLIC MULTIVERSE â†’ CREATOR SPACE
 ========================================================= */
 
 
@@ -142,7 +142,7 @@ if (creatorAccessEnter) {
       if (creatorAccessMessage) {
 
         creatorAccessMessage.textContent =
-          "🌀 Iskanje tvojega Creator Space-a…";
+          "đźŚ€ Iskanje tvojega Creator Space-aâ€¦";
 
         creatorAccessMessage.className = "";
 
@@ -165,7 +165,7 @@ if (creatorAccessEnter) {
             if (creatorAccessMessage) {
 
               creatorAccessMessage.innerHTML =
-                "Tega emaila še ne najdem.<br>" +
+                "Tega emaila Ĺˇe ne najdem.<br>" +
                 "Najprej ustvari svoj Creator Space.";
 
               creatorAccessMessage.className =
@@ -213,7 +213,7 @@ if (creatorAccessEnter) {
           if (creatorAccessMessage) {
 
             creatorAccessMessage.innerHTML =
-              `🦋 Welcome back, ${creator.name || "Creator"}!`;
+              `đź¦‹ Welcome back, ${creator.name || "Creator"}!`;
 
             creatorAccessMessage.className =
               "creator-access-success";
@@ -256,7 +256,7 @@ if (creatorAccessEnter) {
           setTimeout(function() {
 
             window.location.href =
-              "creator-space/creator-space.html";
+              "/creator-space";
 
           }, 500);
 
@@ -274,7 +274,7 @@ if (creatorAccessEnter) {
           if (creatorAccessMessage) {
 
             creatorAccessMessage.textContent =
-              "Pri dostopu do Creator Space-a je prišlo do napake.";
+              "Pri dostopu do Creator Space-a je priĹˇlo do napake.";
 
             creatorAccessMessage.className =
               "creator-access-error";
@@ -380,7 +380,7 @@ if (originalKinForm) {
 
             message.innerHTML =
               `<strong>
-                🦋 Ta email že ima Creator Space.
+                đź¦‹ Ta email Ĺľe ima Creator Space.
               </strong>
               <br><br>
               Creator ${existing.kin}
@@ -391,7 +391,7 @@ if (originalKinForm) {
                 class="creator-access-button creator-access-primary"
                 type="button">
 
-                ENTER MY CREATOR SPACE ✨
+                ENTER MY CREATOR SPACE âś¨
 
               </button>`;
 
@@ -430,7 +430,7 @@ if (originalKinForm) {
 
 
                   window.location.href =
-                    "creator-space/creator-space.html";
+                    "/creator-space";
 
                 }
               );
