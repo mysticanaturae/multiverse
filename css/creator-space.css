@@ -1,0 +1,1996 @@
+/* =========================================================
+   BLINKITA CREATOR SPACE™
+   PREMIUM PERSONAL WORLD
+   V2.1 — CONTROLLED DESKTOP / PREMIUM RESPONSIVE
+========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Great+Vibes&display=swap');
+
+
+/* =========================================================
+   ROOT
+========================================================= */
+
+:root {
+
+  --gold: #d4af37;
+  --gold-light: #f5df7a;
+  --gold-soft: rgba(212,175,55,.25);
+
+  --cream: #fffaf0;
+  --cream-dark: #f4ecd5;
+
+  --ink: #211d25;
+  --ink-soft: #5d5660;
+
+  --space: #0c0b16;
+  --space-soft: #151225;
+
+  --glass: rgba(255,255,255,.72);
+
+  --shadow:
+    0 20px 70px rgba(0,0,0,.28);
+
+  --gold-shadow:
+    0 0 25px rgba(212,175,55,.25);
+
+  --content:
+    1080px;
+
+  --content-wide:
+    1180px;
+
+}
+
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+
+html {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+
+body {
+
+  margin: 0;
+  padding: 0;
+
+  min-height: 100vh;
+
+  font-family:
+    'Segoe UI',
+    Tahoma,
+    Geneva,
+    Verdana,
+    sans-serif;
+
+  color: var(--cream);
+
+  background:
+
+    radial-gradient(
+      circle at 50% 5%,
+      rgba(255,220,110,.12),
+      transparent 26%
+    ),
+
+    radial-gradient(
+      circle at 12% 48%,
+      rgba(70,120,180,.09),
+      transparent 27%
+    ),
+
+    radial-gradient(
+      circle at 88% 62%,
+      rgba(180,90,150,.07),
+      transparent 29%
+    ),
+
+    linear-gradient(
+      135deg,
+      #090812 0%,
+      #111020 45%,
+      #090812 100%
+    );
+
+  overflow-x: hidden;
+
+}
+
+
+/* =========================================================
+   MAIN CREATOR SPACE FRAME
+========================================================= */
+
+.creator-space {
+
+  width: 100%;
+
+  min-height: 100vh;
+
+  position: relative;
+
+  padding-bottom: 70px;
+
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.creator-space-header {
+
+  position: sticky;
+
+  top: 0;
+
+  z-index: 100;
+
+  width: 100%;
+
+  min-height: 68px;
+
+  padding:
+    13px
+    clamp(20px, 4vw, 55px);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  background:
+    rgba(8,7,16,.76);
+
+  backdrop-filter:
+    blur(18px);
+
+  -webkit-backdrop-filter:
+    blur(18px);
+
+  border-bottom:
+    1px solid
+    rgba(212,175,55,.16);
+
+}
+
+
+.creator-space-brand {
+
+  font-family:
+    'Cinzel',
+    serif;
+
+  font-size:
+    clamp(11px, 1.4vw, 16px);
+
+  letter-spacing:
+    clamp(2px, .35vw, 4px);
+
+  font-weight: 600;
+
+  color:
+    var(--gold-light);
+
+}
+
+
+.creator-space-header-right {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-end;
+
+  gap: 10px;
+
+}
+
+
+.creator-cycle-indicator {
+
+  padding:
+    7px
+    13px;
+
+  border:
+    1px solid
+    rgba(212,175,55,.32);
+
+  border-radius: 999px;
+
+  font-family:
+    'Cinzel',
+    serif;
+
+  font-size: 9px;
+
+  letter-spacing: 2px;
+
+  color:
+    var(--gold-light);
+
+  background:
+    rgba(212,175,55,.06);
+
+}
+
+
+.creator-space-exit {
+
+  width: auto;
+
+  min-width: 118px;
+
+  padding:
+    9px
+    15px;
+
+  border:
+    1px solid
+    rgba(255,255,255,.16);
+
+  border-radius: 999px;
+
+  background:
+    rgba(255,255,255,.045);
+
+  color:
+    rgba(255,255,255,.78);
+
+  font-size: 10px;
+
+  letter-spacing: 1px;
+
+  cursor: pointer;
+
+  transition:
+    .25s ease;
+
+}
+
+
+.creator-space-exit:hover {
+
+  background:
+    rgba(212,175,55,.09);
+
+  border-color:
+    rgba(212,175,55,.45);
+
+  color:
+    white;
+
+  box-shadow:
+    0 0 18px rgba(212,175,55,.10);
+
+}
+
+
+/* =========================================================
+   WELCOME
+========================================================= */
+
+.creator-welcome {
+
+  width:
+    min(var(--content), calc(100% - 40px));
+
+  margin:
+    0 auto;
+
+  text-align: center;
+
+  padding:
+    62px
+    20px
+    32px;
+
+}
+
+
+.creator-welcome-small {
+
+  font-size: 9px;
+
+  letter-spacing: 4px;
+
+  text-transform: uppercase;
+
+  color:
+    rgba(255,255,255,.42);
+
+  margin-bottom: 11px;
+
+}
+
+
+.creator-name {
+
+  margin: 0;
+
+  font-family:
+    'Great Vibes',
+    cursive;
+
+  font-size:
+    clamp(58px, 7vw, 92px);
+
+  font-weight: 400;
+
+  line-height: .95;
+
+  color:
+    var(--gold-light);
+
+  text-shadow:
+    0 0 30px rgba(212,175,55,.24);
+
+}
+
+
+.creator-welcome-subtitle {
+
+  margin-top: 13px;
+
+  font-family:
+    'Cinzel',
+    serif;
+
+  font-size: 12px;
+
+  letter-spacing: 4px;
+
+  text-transform: uppercase;
+
+  color:
+    rgba(255,255,255,.52);
+
+}
+
+
+/* =========================================================
+   TODAY
+========================================================= */
+
+.creator-today {
+
+  width:
+    min(620px, calc(100% - 40px));
+
+  margin:
+    0 auto 38px;
+
+  padding:
+    27px 28px;
+
+  text-align: center;
+
+  border-radius: 24px;
+
+  background:
+
+    radial-gradient(
+      circle at center,
+      rgba(255,220,100,.12),
+      transparent 62%
+    ),
+
+    rgba(255,255,255,.038);
+
+  border:
+    1px solid
+    rgba(212,175,55,.25);
+
+  box-shadow:
+    var(--gold-shadow);
+
+}
+
+
+/* =========================================================
+   TODAY TYPOGRAPHY
+========================================================= */
+
+.creator-today-label {
+
+  font-family:
+    'Cinzel',
+    serif;
+
+  font-size: 9px;
+
+  letter-spacing: 3px;
+
+  color:
+    rgba(255,255,255,.45);
+
+  margin-bottom: 10px;
+
+}
+
+
+.creator-today-date {
+
+  font-size: 12px;
+
+  color:
+    rgba(255,255,255,.58);
+
+  margin-bottom: 8px;
+
+}
+
+
+.creator-today-energy {
+
+  font-family:
+    'Cinzel',
+    serif;
+
+  font-size:
+    clamp(44px, 6vw, 66px);
+
+  font-weight: 600;
+
+  line-height: 1;
+
+  color:
+    var(--gold-light);
+
+  text-shadow:
+    0 0 22px rgba(212,175,55,.32);
+
+}
+
+
+.creator-today-sign {
+
+  margin-top: 8px;
+
+  font-family:
+    'Cinzel',
+    serif;
+
+  font-size: 14px;
+
+  letter-spacing: 2px;
+
+  color:
+    rgba(255,255,255,.78);
+
+}
+
+
+.creator-today-description {
+
+  margin-top: 11px;
+
+  font-size: 11px;
+
+  color:
+    rgba(255,255,255,.42);
+
+}
+
+
+/* =========================================================
+   CREATOR IDENTITY
+========================================================= */
+
+.creator-identity {
+
+  width:
+    min(760px, calc(100% - 40px));
+
+  margin:
+    0 auto 58px;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, 1fr);
+
+  gap: 12px;
+
+}
+
+
+.creator-identity-card {
+
+  min-width: 0;
+
+  padding:
+    20px 14px;
+
+  text-align: center;
+
+  border-radius: 18px;
+
+  background:
+    rgba(255,255,255,.038);
+
+  border:
+    1px solid
+    rgba(255,255,255,.085);
+
+  transition:
+    transform .25s ease,
+    border-color .25s ease,
+    background .25s ease;
+
+}
+
+
+.creator-identity-card:hover {
+
+  transform:
+    translateY(-3px);
+
+  background:
+    rgba(255,255,255,.06);
+
+  border-color:
+    rgba(212,175,55,.28);
+
+}
+
+
+.creator-card-label {
+
+  font-size: 8px;
+
+  letter-spacing: 3px;
+
+  color:
+    rgba(255,255,255,.36);
+
+  margin-bottom: 7px;
+
+}
+
+
+.creator-card-number {
+
+  font-family:
+    'Cinzel',
+    serif;
+
+  font-size: 30px;
+
+  font-weight: 600;
+
+  color:
+    var(--gold-light);
+
+}
+
+
+.creator-card-title {
+
+  margin-top: 5px;
+
+  font-size: 9px;
+
+  color:
+    rgba(255,255,255,.38);
+
+}
+
+
+/* =========================================================
+   MODULE BASE
+========================================================= */
+
+.creator-module {
+
+  width:
+    min(var(--content-wide), calc(100% - 40px));
+
+  margin:
+    0 auto 55px;
+
+}
+
+
+.module-header {
+
+  text-align: center;
+
+  margin-bottom: 27px;
+
+}
+
+
+.module-eyebrow {
+
+  font-family:
+    'Cinzel',
+    serif;
+
+  font-size: 8px;
+
+  letter-spacing: 4px;
+
+  text-transform: uppercase;
+
+  color:
+    rgba(255,255,255,.36);
+
+  margin-bottom: 9px;
+
+}
+
+
+.module-header h2,
+.living-world-heading h2,
+.journey-section h2 {
+
+  margin: 0;
+
+  font-family:
+    'Cinzel',
+    serif;
+
+  font-size:
+    clamp(19px, 3vw, 27px);
+
+  letter-spacing: 2px;
+
+  font-weight: 500;
+
+  color:
+    rgba(255,255,255,.90);
+
+}
+
+
+.module-header p,
+.living-world-heading p,
+.journey-section > p {
+
+  margin:
+    9px auto 0;
+
+  max-width: 600px;
+
+  font-size: 11px;
+
+  line-height: 1.6;
+
+  color:
+    rgba(255,255,255,.42);
+
+}
+
+
+/* =========================================================
+   BUTTERFLY PROGRESS
+========================================================= */
+
+.butterfly-progress {
+
+  width:
+    min(610px, calc(100% - 40px));
+
+  margin:
+    0 auto 26px;
+
+}
+
+
+.butterfly-progress-top {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: baseline;
+
+  margin-bottom: 8px;
+
+  color:
+    rgba(255,255,255,.52);
+
+  font-size: 11px;
+
+}
+
+
+.butterfly-progress-number {
+
+  font-family:
+    'Cinzel',
+    serif;
+
+  font-size: 20px;
+
+  font-weight: 600;
+
+  color:
+    var(--gold-light);
+
+}
+
+
+.butterfly-progress-percent {
+
+  font-family:
+    'Cinzel',
+    serif;
+
+  font-size: 10px;
+
+  color:
+    rgba(255,255,255,.40);
+
+}
+
+
+.butterfly-progress-bar {
+
+  height: 6px;
+
+  overflow: hidden;
+
+  border-radius: 999px;
+
+  background:
+    rgba(255,255,255,.07);
+
+  border:
+    1px solid
+    rgba(255,255,255,.07);
+
+}
+
+
+.butterfly-progress-fill {
+
+  width: 0%;
+
+  height: 100%;
+
+  border-radius: inherit;
+
+  background:
+    linear-gradient(
+      90deg,
+      #a77b16,
+      #f5df7a,
+      #d4af37
+    );
+
+  box-shadow:
+    0 0 14px rgba(212,175,55,.5);
+
+  transition:
+    width 1s ease;
+
+}
+
+
+.butterfly-progress-text {
+
+  margin-top: 8px;
+
+  text-align: center;
+
+  font-size: 10px;
+
+  color:
+    rgba(255,255,255,.38);
+
+}
+
+
+/* =========================================================
+   PERSONAL BUTTERFLY FRAME
+========================================================= */
+
+.personal-butterfly {
+
+  position: relative;
+
+  width:
+    min(900px, 100%);
+
+  margin:
+    10px auto 28px;
+
+  min-height: 470px;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    44px
+    minmax(0, 1fr);
+
+  gap: 6px;
+
+  align-items: center;
+
+  padding:
+    18px;
+
+  border-radius: 28px;
+
+  background:
+
+    radial-gradient(
+      circle at center,
+      rgba(212,175,55,.085),
+      transparent 46%
+    );
+
+  border:
+    1px solid
+    rgba(212,175,55,.15);
+
+}
+
+
+/* =========================================================
+   PERSONAL WINGS
+========================================================= */
+
+.personal-wing {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(10, minmax(0, 1fr));
+
+  grid-template-rows:
+    repeat(13, minmax(0, 1fr));
+
+  grid-auto-flow: column;
+
+  gap: 3px;
+
+  min-width: 0;
+
+  width: 100%;
+
+}
+
+
+.personal-left-wing {
+  transform-origin: right center;
+}
+
+
+.personal-right-wing {
+  transform-origin: left center;
+}
+
+
+/* =========================================================
+   BUTTERFLY BODY
+========================================================= */
+
+.personal-butterfly-body {
+
+  position: relative;
+
+  height: 100%;
+
+  min-height: 420px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+}
+
+
+.personal-butterfly-line {
+
+  width: 5px;
+
+  height: 82%;
+
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      #f8e89b,
+      #b88718,
+      #f7dc72,
+      #a97c18
+    );
+
+  box-shadow:
+    0 0 8px rgba(212,175,55,.8),
+    0 0 22px rgba(212,175,55,.28);
+
+}
+
+
+.personal-butterfly-symbol {
+
+  position: absolute;
+
+  z-index: 5;
+
+  width: 46px;
+
+  height: 46px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background:
+    rgba(255,250,230,.96);
+
+  border:
+    2px solid
+    var(--gold);
+
+  box-shadow:
+    0 0 20px rgba(212,175,55,.30),
+    0 8px 20px rgba(0,0,0,.30);
+
+  font-size: 25px;
+
+}
+
+
+/* =========================================================
+   PERSONAL PORTALS
+========================================================= */
+
+.personal-portal {
+
+  position: relative;
+
+  width: 100%;
+
+  min-width: 0;
+
+  aspect-ratio: 1 / 1;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 4px;
+
+  border:
+    1px solid
+    rgba(255,255,255,.075);
+
+  background:
+    rgba(255,255,255,.022);
+
+  color:
+    rgba(255,255,255,.20);
+
+  font-size: 7px;
+
+  cursor: default;
+
+  transition:
+    transform .25s ease,
+    background .3s ease,
+    box-shadow .3s ease,
+    border-color .3s ease;
+
+}
+
+
+.personal-portal-empty {
+
+  visibility: hidden;
+
+  border: none;
+
+  background: transparent;
+
+  box-shadow: none;
+
+}
+
+
+.personal-portal.personal-awakened {
+
+  color:
+    #2b2200;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(255,239,140,.98),
+      rgba(244,208,63,.72) 50%,
+      rgba(244,208,63,.28) 100%
+    );
+
+  border-color:
+    rgba(255,226,100,.95);
+
+  box-shadow:
+    0 0 7px rgba(244,208,63,.70),
+    0 0 18px rgba(244,208,63,.28);
+
+}
+
+
+.personal-portal.personal-today {
+
+  z-index: 10;
+
+  outline:
+    2px solid
+    rgba(255,255,255,.95);
+
+  outline-offset: 2px;
+
+  animation:
+    personalTodayPulse
+    2s
+    ease-in-out
+    infinite;
+
+}
+
+
+@keyframes personalTodayPulse {
+
+  0% {
+    box-shadow:
+      0 0 8px rgba(255,220,90,.55);
+  }
+
+  50% {
+    box-shadow:
+      0 0 18px rgba(255,220,90,.95),
+      0 0 35px rgba(255,220,90,.30);
+  }
+
+  100% {
+    box-shadow:
+      0 0 8px rgba(255,220,90,.55);
+  }
+
+}
+
+
+/* =========================================================
+   CURRENT ENERGY
+========================================================= */
+
+.current-energy {
+
+  width:
+    min(500px, calc(100% - 40px));
+
+  margin:
+    24px auto 0;
+
+  padding:
+    22px;
+
+  text-align: center;
+
+  border-radius: 21px;
+
+  background:
+    rgba(255,255,255,.04);
+
+  border:
+    1px solid
+    rgba(212,175,55,.19);
+
+}
+
+
+.current-energy-label {
+
+  font-size: 8px;
+
+  letter-spacing: 3px;
+
+  color:
+    rgba(255,255,255,.38);
+
+  margin-bottom: 7px;
+
+}
+
+
+.current-energy-number {
+
+  font-family:
+    'Cinzel',
+    serif;
+
+  font-size: 52px;
+
+  line-height: 1;
+
+  color:
+    var(--gold-light);
+
+}
+
+
+.current-energy-name {
+
+  margin-top: 8px;
+
+  font-family:
+    'Cinzel',
+    serif;
+
+  font-size: 16px;
+
+  letter-spacing: 1px;
+
+  color:
+    rgba(255,255,255,.82);
+
+}
+
+
+.current-energy-description {
+
+  margin-top: 9px;
+
+  font-size: 11px;
+
+  line-height: 1.6;
+
+  color:
+    rgba(255,255,255,.40);
+
+}
+
+
+/* =========================================================
+   LIVING WORLD
+========================================================= */
+
+.living-world {
+
+  width:
+    min(850px, calc(100% - 40px));
+
+  margin:
+    72px auto 0;
+
+}
+
+
+.living-world-heading {
+
+  text-align: center;
+
+  margin-bottom: 28px;
+
+}
+
+
+.world-module {
+
+  display: grid;
+
+  grid-template-columns:
+    62px
+    minmax(0, 1fr);
+
+  gap: 18px;
+
+  align-items: center;
+
+  margin-bottom: 13px;
+
+  padding:
+    20px;
+
+  border-radius: 20px;
+
+  background:
+    rgba(255,255,255,.038);
+
+  border:
+    1px solid
+    rgba(255,255,255,.085);
+
+  transition:
+    transform .25s ease,
+    background .25s ease,
+    border-color .25s ease;
+
+}
+
+
+.world-module:hover {
+
+  transform:
+    translateX(3px);
+
+  background:
+    rgba(255,255,255,.058);
+
+  border-color:
+    rgba(212,175,55,.22);
+
+}
+
+
+.world-module-icon {
+
+  width: 58px;
+
+  height: 58px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 17px;
+
+  background:
+    rgba(212,175,55,.07);
+
+  border:
+    1px solid
+    rgba(212,175,55,.18);
+
+  font-size: 25px;
+
+}
+
+
+.world-module-content h3 {
+
+  margin:
+    0 0 6px;
+
+  font-family:
+    'Cinzel',
+    serif;
+
+  font-size: 13px;
+
+  letter-spacing: 1px;
+
+  color:
+    rgba(255,255,255,.83);
+
+}
+
+
+.world-module-content p {
+
+  margin:
+    0 0 12px;
+
+  max-width: 590px;
+
+  font-size: 11px;
+
+  line-height: 1.55;
+
+  color:
+    rgba(255,255,255,.40);
+
+}
+
+
+/* =========================================================
+   PREMIUM BUTTONS
+========================================================= */
+
+.world-module-button {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: auto;
+
+  min-width: 0;
+
+  padding:
+    9px
+    17px;
+
+  border-radius: 999px;
+
+  border:
+    1px solid
+    rgba(212,175,55,.30);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(212,175,55,.10),
+      rgba(255,255,255,.035)
+    );
+
+  color:
+    var(--gold-light);
+
+  font-size: 9px;
+
+  letter-spacing: 1.2px;
+
+  font-weight: 600;
+
+  white-space: nowrap;
+
+  cursor: pointer;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.05);
+
+  transition:
+    transform .2s ease,
+    background .25s ease,
+    border-color .25s ease,
+    box-shadow .25s ease;
+
+}
+
+
+.world-module-button:hover {
+
+  transform:
+    translateY(-1px);
+
+  background:
+    rgba(212,175,55,.16);
+
+  border-color:
+    rgba(212,175,55,.58);
+
+  box-shadow:
+    0 0 18px rgba(212,175,55,.14);
+
+}
+
+
+/* =========================================================
+   JOURNEY
+========================================================= */
+
+.journey-section {
+
+  width:
+    min(700px, calc(100% - 40px));
+
+  margin:
+    78px auto 0;
+
+  padding:
+    35px 24px;
+
+  text-align: center;
+
+  border-radius: 26px;
+
+  background:
+
+    radial-gradient(
+      circle at center,
+      rgba(212,175,55,.075),
+      transparent 65%
+    );
+
+  border:
+    1px solid
+    rgba(212,175,55,.17);
+
+}
+
+
+.journey-cycle {
+
+  width:
+    min(340px, 90%);
+
+  margin:
+    27px auto;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 17px;
+
+}
+
+
+.journey-cycle-number {
+
+  width: 70px;
+
+  height: 70px;
+
+  flex:
+    0 0 70px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 50%;
+
+  border:
+    1px solid
+    rgba(212,175,55,.42);
+
+  background:
+    rgba(212,175,55,.07);
+
+  font-family:
+    'Cinzel',
+    serif;
+
+  font-size: 25px;
+
+  color:
+    var(--gold-light);
+
+  box-shadow:
+    0 0 22px rgba(212,175,55,.13);
+
+}
+
+
+.journey-cycle-text {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  text-align: left;
+
+}
+
+
+.journey-cycle-text strong {
+
+  font-family:
+    'Cinzel',
+    serif;
+
+  font-size: 13px;
+
+  letter-spacing: 2px;
+
+}
+
+
+.journey-cycle-text span {
+
+  margin-top: 5px;
+
+  font-size: 10px;
+
+  color:
+    rgba(255,255,255,.38);
+
+}
+
+
+.journey-message {
+
+  font-size: 11px;
+
+  color:
+    rgba(255,255,255,.42);
+
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.creator-space-footer {
+
+  width:
+    min(850px, calc(100% - 40px));
+
+  margin:
+    68px auto 0;
+
+  padding-top:
+    23px;
+
+  border-top:
+    1px solid
+    rgba(255,255,255,.075);
+
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  font-size: 9px;
+
+  color:
+    rgba(255,255,255,.29);
+
+}
+
+
+.creator-space-footer strong {
+
+  font-family:
+    'Cinzel',
+    serif;
+
+  letter-spacing: 2px;
+
+  color:
+    rgba(212,175,55,.52);
+
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .creator-module {
+
+    width:
+      min(850px, calc(100% - 30px));
+
+  }
+
+
+  .personal-butterfly {
+
+    width: 100%;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      34px
+      minmax(0, 1fr);
+
+    gap: 4px;
+
+    padding: 12px;
+
+  }
+
+
+  .personal-wing {
+
+    grid-template-columns:
+      repeat(10, minmax(0, 1fr));
+
+    grid-template-rows:
+      repeat(13, minmax(0, 1fr));
+
+    gap: 2px;
+
+  }
+
+
+  .personal-butterfly-body {
+
+    min-height: 390px;
+
+  }
+
+
+  .world-module-button {
+
+    padding:
+      8px
+      14px;
+
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+  .creator-space-header {
+
+    padding:
+      12px
+      15px;
+
+  }
+
+
+  .creator-space-brand {
+
+    letter-spacing: 2px;
+
+    font-size: 10px;
+
+  }
+
+
+  .creator-space-header-right {
+
+    gap: 6px;
+
+  }
+
+
+  .creator-cycle-indicator {
+
+    display: none;
+
+  }
+
+
+  .creator-space-exit {
+
+    min-width: 0;
+
+    font-size: 9px;
+
+    padding:
+      8px
+      11px;
+
+  }
+
+
+  .creator-welcome {
+
+    width: 100%;
+
+    padding:
+      45px
+      15px
+      25px;
+
+  }
+
+
+  .creator-name {
+
+    font-size:
+      clamp(48px, 16vw, 75px);
+
+  }
+
+
+  .creator-welcome-subtitle {
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+  }
+
+
+  .creator-today {
+
+    width:
+      calc(100% - 30px);
+
+    padding:
+      22px
+      15px;
+
+  }
+
+
+  .creator-identity {
+
+    width:
+      calc(100% - 30px);
+
+    grid-template-columns:
+      repeat(3, 1fr);
+
+    gap: 7px;
+
+  }
+
+
+  .creator-identity-card {
+
+    padding:
+      15px
+      7px;
+
+  }
+
+
+  .creator-card-number {
+
+    font-size: 23px;
+
+  }
+
+
+  .creator-card-label {
+
+    font-size: 7px;
+
+    letter-spacing: 1px;
+
+  }
+
+
+  .creator-card-title {
+
+    font-size: 8px;
+
+  }
+
+
+  .creator-module {
+
+    width:
+      calc(100% - 30px);
+
+  }
+
+
+  .personal-butterfly {
+
+    min-height: 370px;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      25px
+      minmax(0, 1fr);
+
+    padding: 7px;
+
+    border-radius: 20px;
+
+  }
+
+
+  .personal-wing {
+
+    grid-template-columns:
+      repeat(10, minmax(0, 1fr));
+
+    grid-template-rows:
+      repeat(13, minmax(0, 1fr));
+
+    gap: 1.5px;
+
+  }
+
+
+  .personal-portal {
+
+    min-height: 9px;
+
+    border-radius: 2px;
+
+    font-size: 5px;
+
+  }
+
+
+  .personal-butterfly-body {
+
+    min-height: 330px;
+
+  }
+
+
+  .personal-butterfly-line {
+
+    width: 4px;
+
+  }
+
+
+  .personal-butterfly-symbol {
+
+    width: 35px;
+
+    height: 35px;
+
+    font-size: 19px;
+
+  }
+
+
+  .current-energy {
+
+    width:
+      calc(100% - 20px);
+
+    padding: 18px;
+
+  }
+
+
+  .living-world {
+
+    width:
+      calc(100% - 30px);
+
+  }
+
+
+  .world-module {
+
+    grid-template-columns:
+      50px
+      minmax(0, 1fr);
+
+    gap: 13px;
+
+    padding: 17px;
+
+  }
+
+
+  .world-module-icon {
+
+    width: 48px;
+
+    height: 48px;
+
+    border-radius: 14px;
+
+    font-size: 22px;
+
+  }
+
+
+  .world-module-content h3 {
+
+    font-size: 12px;
+
+  }
+
+
+  .world-module-content p {
+
+    font-size: 11px;
+
+  }
+
+
+  .world-module-button {
+
+    font-size: 8px;
+
+    padding:
+      8px
+      12px;
+
+    white-space: normal;
+
+    text-align: center;
+
+  }
+
+
+  .journey-section {
+
+    width:
+      calc(100% - 30px);
+
+  }
+
+
+  .creator-space-footer {
+
+    width:
+      calc(100% - 30px);
+
+    flex-direction: column;
+
+    text-align: center;
+
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .creator-today-energy {
+
+    font-size: 50px;
+
+  }
+
+
+  .creator-identity {
+
+    width: 96%;
+
+  }
+
+
+  .personal-butterfly {
+
+    min-height: 310px;
+
+  }
+
+
+  .personal-butterfly-body {
+
+    min-height: 275px;
+
+  }
+
+
+  .personal-butterfly-symbol {
+
+    width: 30px;
+
+    height: 30px;
+
+    font-size: 16px;
+
+  }
+
+
+  .journey-cycle {
+
+    flex-direction: column;
+
+  }
+
+
+  .journey-cycle-text {
+
+    align-items: center;
+
+    text-align: center;
+
+  }
+
+}

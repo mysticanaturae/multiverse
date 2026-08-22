@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/creator-space",
+      "destination": "/creator-space.html"
+    }
+  ]
+}

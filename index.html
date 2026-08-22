@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="sl">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>
+    BLINKITA MULTIVERSE™ — Galactic Butterfly™
+  </title>
+
+
+  <!-- =====================================================
+       BLINKITA STYLES
+  ====================================================== -->
+
+  <link
+    rel="stylesheet"
+    href="css/styles.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="css/intro.css"
+  >
+
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     GALACTIC BUTTERFLY™ INTRO JOURNEY
+========================================================== -->
+
+<section
+  id="butterflyIntro"
+  class="butterfly-intro"
+  aria-label="Uvodno potovanje v Galaktičnega Metulja"
+>
+
+  <div
+    class="intro-stars"
+    aria-hidden="true"
+  ></div>
+
+
+  <div
+    class="intro-progress"
+    aria-hidden="true"
+  >
+    <span id="introProgressBar"></span>
+  </div>
+
+
+  <div
+    class="intro-stage"
+    id="introStage"
+  >
+
+    <div
+      class="intro-symbol"
+      aria-hidden="true"
+    >
+
+      <div class="intro-butterfly-glow">
+        🦋
+      </div>
+
+    </div>
+
+
+    <div
+      class="intro-chapter"
+      id="introChapter"
+    >
+      01
+    </div>
+
+
+    <h1 id="introTitle">
+      Preden vstopiš, se ustavi.
+    </h1>
+
+
+    <div
+      id="introText"
+      class="intro-text"
+    >
+      To ni običajna aplikacija.<br>
+      To je začetek živega eksperimenta.
+    </div>
+
+
+    <button
+      id="introNext"
+      class="intro-button"
+      type="button"
+    >
+      VSTOPI V POTOVANJE
+    </button>
+
+
+    <button
+      id="introSkip"
+      class="intro-skip"
+      type="button"
+    >
+      Preskoči uvod
+    </button>
+
+  </div>
+
+
+  <div
+    class="intro-footer"
+    id="introFooter"
+  >
+    BLINKITA MULTIVERSE™ · GALACTIC BUTTERFLY™
+  </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     MAIN PUBLIC WORLD
+========================================================== -->
+
+<main id="multiverseHome">
+
+
+  <!-- =======================================================
+       HERO
+  ======================================================== -->
+
+  <header class="hero">
+
+    <div class="brand">
+      BLINKITA MULTIVERSE™
+    </div>
+
+
+    <h1>
+      🦋 Galactic Butterfly
+    </h1>
+
+
+    <div class="subtitle">
+      260 PORTALS OF TIME · ∞ CREATORS · ONE LIVING WORLD
+    </div>
+
+
+    <div class="tagline">
+      Enter the Living World.
+    </div>
+
+  </header>
+
+
+
+  <!-- =======================================================
+       GLOBAL STATISTICS
+  ======================================================== -->
+
+  <section class="stats">
+
+    <div class="stat">
+
+      <div class="stat-number">
+        <span id="awakenedCount">0</span> / 260
+      </div>
+
+      <div class="stat-label">
+        Awakened Portals
+      </div>
+
+    </div>
+
+
+    <div class="stat">
+
+      <div class="stat-number">
+        <span id="creatorCount">0</span>
+      </div>
+
+      <div class="stat-label">
+        Creators
+      </div>
+
+    </div>
+
+
+    <div class="stat">
+
+      <div class="stat-number">
+        <span id="completionPercent">0</span>%
+      </div>
+
+      <div class="stat-label">
+        Butterfly Awakened
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =======================================================
+       MAIN GALACTIC BUTTERFLY AREA
+  ======================================================== -->
+
+  <div class="main">
+
+
+    <!-- =====================================================
+         LEFT / CENTER — GALACTIC BUTTERFLY
+    ====================================================== -->
+
+    <section class="panel">
+
+
+      <div class="butterfly-title">
+
+        <h2>
+          🦋 GALACTIC BUTTERFLY™
+        </h2>
+
+        <p>
+          The Living Map of 260 Tzolk'in Portals
+        </p>
+
+      </div>
+
+
+
+      <!-- ===================================================
+           GALACTIC BUTTERFLY
+      ==================================================== -->
+
+      <div class="butterfly">
+
+
+        <div class="wing-label left-label">
+          MEMORY · EXPERIENCE
+        </div>
+
+
+        <div class="wing-label right-label">
+          POSSIBILITY · CREATION
+        </div>
+
+
+
+        <!-- LEFT WING -->
+
+        <div
+          class="wing left-wing"
+          id="leftWing"
+        ></div>
+
+
+
+        <!-- BODY -->
+
+        <div class="body">
+
+          <div class="body-symbol">
+            🦋
+          </div>
+
+          <div class="body-line"></div>
+
+        </div>
+
+
+
+        <!-- RIGHT WING -->
+
+        <div
+          class="wing right-wing"
+          id="rightWing"
+        ></div>
+
+
+      </div>
+
+
+
+      <!-- ===================================================
+           MATRIX
+      ==================================================== -->
+
+      <div class="matrix-toggle">
+
+        <button
+          id="matrixToggle"
+          type="button"
+        >
+          VIEW TZOLK'IN MATRIX
+        </button>
+
+      </div>
+
+
+      <div
+        id="matrix"
+        class="matrix"
+      ></div>
+
+
+    </section>
+
+
+
+    <!-- =====================================================
+         RIGHT COLUMN
+    ====================================================== -->
+
+    <aside id="right-column">
+
+
+      <!-- ===================================================
+           WHAT IS THE GALACTIC BUTTERFLY?
+      ==================================================== -->
+
+      <div class="info-box">
+
+        <h3>
+          🦋 Kaj je Galactic Butterfly?
+        </h3>
+
+
+        <p>
+          Galactic Butterfly je vizualni vmesnik
+          BLINKITA MULTIVERSE™, zgrajen okoli
+          260 položajev Tzolk'in cikla.
+        </p>
+
+
+        <p>
+          Vsak portal predstavlja eno kombinacijo
+          številskega cikla 1–13 in enega od
+          20 dnevnih znamenj.
+        </p>
+
+
+        <p>
+          Creator ne postane portal.
+          <strong>
+            Creator vstopi skozi portal.
+          </strong>
+        </p>
+
+
+        <p>
+          Več Creatorjev lahko vstopi skozi isti portal.
+          Zato številka v portalu predstavlja število
+          Creatorjev, ki so ga prebudili.
+        </p>
+
+      </div>
+
+
+
+      <!-- ===================================================
+           BLINKITA MULTIVERSE
+      ==================================================== -->
+
+      <div class="info-box">
+
+        <h3>
+          🌌 BLINKITA MULTIVERSE
+        </h3>
+
+
+        <p>
+          <strong>Tzolk'in</strong>
+          je časovni temelj.
+        </p>
+
+
+        <p>
+          <strong>260 Portals</strong>
+          predstavlja celoten cikel.
+        </p>
+
+
+        <p>
+          <strong>Creator</strong>
+          je človek, ki vstopi v sistem.
+        </p>
+
+
+        <p>
+          <strong>Living World</strong>
+          je prostor ustvarjanja.
+        </p>
+
+
+        <p>
+          <strong>Multiverse</strong>
+          je celota vseh možnih svetov.
+        </p>
+
+      </div>
+
+
+
+      <!-- ===================================================
+           QUETZALCOATL
+      ==================================================== -->
+
+      <div class="info-box image-box">
+
+        <img
+          src="https://static.wixstatic.com/media/7535eb_818f5015b54843aeaaae1d619a578a14~mv2.png"
+          alt="Quetzalcoatl — Kukulkan — Pernata Kača — Varuh Časa"
+        >
+
+      </div>
+
+
+    </aside>
+
+  </div>
+
+
+
+  <!-- =======================================================
+       ENTER AS A CREATOR
+  ======================================================== -->
+
+  <section class="creator-form">
+
+
+    <h2>
+      ✨ ENTER AS A CREATOR
+    </h2>
+
+
+    <p
+      style="
+        text-align:center;
+        font-size:13px;
+        opacity:.7;
+      "
+    >
+      Vnesi svoje podatke in vstopi v BLINKITA MULTIVERSE™.
+    </p>
+
+
+
+    <!-- =====================================================
+         CREATOR ACCESS
+    ====================================================== -->
+
+    <div id="creatorAccess">
+
+
+      <div class="creator-access-title">
+        🦋 CREATOR SPACE™
+      </div>
+
+
+      <div class="creator-access-subtitle">
+        Tvoj osebni prostor v Galaktičnem Metulju
+      </div>
+
+
+
+      <div class="creator-access-buttons">
+
+
+        <!-- CREATE -->
+
+        <button
+          id="creatorAccessCreate"
+          class="
+            creator-access-button
+            creator-access-primary
+          "
+          type="button"
+        >
+          ✨ CREATE MY CREATOR SPACE
+        </button>
+
+
+
+        <!-- RETURN -->
+
+        <button
+          id="creatorAccessReturnButton"
+          class="
+            creator-access-button
+            creator-access-secondary
+          "
+          type="button"
+        >
+          🦋 RETURN TO MY CREATOR SPACE
+        </button>
+
+
+      </div>
+
+
+
+      <!-- ===================================================
+           RETURN FORM
+      ==================================================== -->
+
+      <div
+        id="creatorAccessReturn"
+      >
+
+        <div
+          style="
+            margin-bottom:10px;
+            font-weight:600;
+          "
+        >
+          Welcome back, Creator. 🦋
+        </div>
+
+
+        <input
+          type="email"
+          id="creatorAccessEmail"
+          placeholder="Email, ki si ga uporabil_a"
+          autocomplete="email"
+        >
+
+
+        <button
+          id="creatorAccessEnter"
+          class="
+            creator-access-button
+            creator-access-primary
+          "
+          type="button"
+        >
+          ENTER MY SPACE ✨
+        </button>
+
+
+        <div
+          id="creatorAccessMessage"
+        ></div>
+
+      </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         NEW CREATOR FORM
+    ====================================================== -->
+
+    <form
+      id="kinForm"
+    >
+
+
+      <input
+        type="text"
+        id="name"
+        placeholder="Ime"
+        required
+      >
+
+
+      <input
+        type="email"
+        id="email"
+        placeholder="Email"
+        required
+      >
+
+
+      <input
+        type="date"
+        id="birthdate"
+        required
+      >
+
+
+      <label class="consent">
+
+        <input
+          type="checkbox"
+          id="consent"
+          required
+        >
+
+        Strinjam se s politiko zasebnosti.
+
+      </label>
+
+
+      <button
+        type="submit"
+        class="primary"
+      >
+        🦋 ENTER MY CREATOR SPACE
+      </button>
+
+
+    </form>
+
+
+
+    <!-- =====================================================
+         REGISTRATION RESULT
+    ====================================================== -->
+
+    <div
+      id="resultMessage"
+      aria-live="polite"
+    ></div>
+
+
+  </section>
+
+
+
+  <!-- =======================================================
+       RECENT CREATORS
+  ======================================================== -->
+
+  <section class="creator-list">
+
+
+    <h3>
+      ✨ Recent Creators
+    </h3>
+
+
+    <ul
+      id="userList"
+    ></ul>
+
+
+  </section>
+
+
+</main>
+
+
+
+<!-- =========================================================
+     PORTAL MODAL
+========================================================== -->
+
+<div
+  id="modalOverlay"
+>
+
+
+  <div
+    id="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+
+
+    <div class="modal-portal">
+      🦋
+    </div>
+
+
+    <h3 id="modalTitle">
+      Creator Portal
+    </h3>
+
+
+    <div
+      id="modalData"
+      class="modal-data"
+    ></div>
+
+
+    <div
+      id="modalDescription"
+    ></div>
+
+
+    <h4>
+      Creators in this Portal
+    </h4>
+
+
+    <ul
+      id="modalNames"
+    ></ul>
+
+
+    <button
+      id="modalClose"
+      type="button"
+    >
+      Zapri ✨
+    </button>
+
+
+  </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     FOOTER
+========================================================== -->
+
+<footer class="footer">
+
+  <strong>
+    BLINKITA MULTIVERSE™
+  </strong>
+
+  <br>
+
+  Galactic Butterfly™ · Living Worlds™ · Creator Spaces™
+
+</footer>
+
+
+
+<!-- =========================================================
+     FIREBASE
+========================================================== -->
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+
+
+<!-- =========================================================
+     BLINKITA DATA
+========================================================== -->
+
+<script src="data/tzolkin.js"></script>
+
+
+
+<!-- =========================================================
+     BLINKITA PUBLIC APPLICATION
+========================================================== -->
+
+<script src="js/app.js"></script>
+
+<script src="js/creator-access.js"></script>
+
+<script src="js/intro.js"></script>
+
+
+</body>
+
+</html>
