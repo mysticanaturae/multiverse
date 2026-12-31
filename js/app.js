@@ -616,6 +616,10 @@ document.getElementById(
 
       kin,
 
+      kinSystem: "Traditional Maya Tzolk'in",
+      correlation: TZOLKIN_CORRELATION,
+      calculationVersion: TZOLKIN_CALCULATION_VERSION,
+
       createdAt:
         Date.now()
 
