@@ -1,0 +1,15 @@
+/* BLINKITA shared profile connection panel */
+.multiverse-profile-panel{width:min(100%,680px);margin:24px auto;padding:22px;border:1px solid rgba(210,190,130,.34);border-radius:16px;background:rgba(12,20,31,.72);color:inherit;box-shadow:0 12px 36px rgba(0,0,0,.18)}
+.multiverse-profile-eyebrow{margin-bottom:8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.72}
+#multiverseProfileStatus{margin:0 0 14px;line-height:1.6;font-size:13px}
+#multiverseProfileStatus[data-type="success"]{color:#a9d9b6}
+#multiverseProfileStatus[data-type="warning"]{color:#e8d29a}
+#multiverseProfileStatus[data-type="error"]{color:#f0aaaa}
+.multiverse-account-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.multiverse-account-form input{width:100%;min-width:0;box-sizing:border-box}
+.multiverse-account-form button{grid-column:1/-1}
+.multiverse-profile-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px;font-size:12px}
+.multiverse-profile-actions a{color:inherit;text-underline-offset:3px}
+.multiverse-profile-actions button{border:0;background:transparent;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit}
+.multiverse-profile-panel [hidden]{display:none!important}
+@media(max-width:560px){.multiverse-profile-panel{padding:17px}.multiverse-account-form{grid-template-columns:1fr}.multiverse-account-form button{grid-column:auto}}
