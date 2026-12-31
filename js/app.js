@@ -304,7 +304,11 @@ db.ref("users").on(
         data.name || "Creator",
 
       kin:
-        Number(data.kin) || 1
+        Number(data.kin) || 1,
+
+      kinSystem: data.kinSystem || null,
+      correlation: data.correlation || null,
+      calculationVersion: data.calculationVersion || null
 
     };
 
@@ -330,6 +334,13 @@ db.ref("users").on(
 );
 
 
+function isTraditionalRecord(user) {
+  return user &&
+    user.calculationVersion === TZOLKIN_CALCULATION_VERSION &&
+    user.correlation === TZOLKIN_CORRELATION;
+}
+
+
 function renderUserList() {
 
   userList.innerHTML = "";
@@ -349,8 +360,12 @@ function renderUserList() {
       const li =
         document.createElement("li");
 
+      const systemLabel = isTraditionalRecord(user)
+        ? "Tradicionalni Tzolk'in · GMT 584283"
+        : "Zgodovinski zapis · prvotna dodelitev";
+
       li.textContent =
-        `${user.name} · Creator Portal ${user.kin}`;
+        `${user.name} · Creator Portal ${user.kin} · ${systemLabel}`;
 
 
       li.dataset.kin =
@@ -507,8 +522,12 @@ function openKinModal(kin) {
           const li =
             document.createElement("li");
 
+          const systemLabel = isTraditionalRecord(user)
+            ? "Tradicionalni GMT 584283"
+            : "zgodovinska dodelitev";
+
           li.textContent =
-            user.name;
+            `${user.name} · ${systemLabel}`;
 
           modalNames.appendChild(li);
 
