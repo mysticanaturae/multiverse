@@ -488,6 +488,8 @@ function openKinModal(kin) {
       ${data.signDescription}
     </p>
 
+    <p><small>Razlaga portala sledi trenutno uporabljenemu tradicionalnemu izračunu GMT 584283. Starejši Creator zapisi ohranijo svojo prvotno shranjeno številko portala in so označeni kot zgodovinski.</small></p>
+
   `;
 
 
@@ -713,6 +715,10 @@ function showResultMessage(
     <br>
 
     ${data.signDescription}
+
+    <br><br>
+
+    <small>Izračun: tradicionalni majevski Tzolk'in · GMT 584283.</small>
 
   `;
 
