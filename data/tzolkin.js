@@ -231,27 +231,27 @@ const signShortDesc = {
 
 
 /* =========================================================
-   TZOLK'IN CORE
+   TRADITIONAL TZOLK'IN CORRELATION — GMT 584283
 
-   IMPORTANT:
+   Verified anchor used by the BLINKITA traditional calendar:
+   2012-12-21 = 4 Ajaw (Kin 160)
+   2026-10-10 = 1 Imix (Kin 1)
 
-   The 260-position cycle is kept as:
+   The 260-day sequence is 13 tones × 20 day signs.
+   This calculation is date-only and uses UTC calendar days,
+   avoiding browser-local timezone and daylight-saving shifts.
 
-   13 numbers × 20 day signs = 260 positions.
-
-   The Gregorian correlation below preserves the behaviour
-   of your existing application so existing Creator records
-   remain compatible.
-
-   If you later choose a different scholarly correlation,
-   ONLY these two values need to be changed and existing
-   records should be migrated deliberately rather than
-   silently recalculated.
+   Historical Firebase records are NOT rewritten. Their stored
+   Kin and portal assignment remain intact. New registrations
+   receive the traditional GMT 584283 calculation and a
+   calculation-version marker, so old and new records can be
+   distinguished transparently.
 ========================================================= */
 
-const CORRELATION_START_DATE = "1800-01-01";
-
-const CORRELATION_START_KIN = 114;
+const TZOLKIN_CORRELATION = "GMT 584283";
+const TZOLKIN_CALCULATION_VERSION = "traditional-gmt584283-v1";
+const CORRELATION_START_DATE = "2026-10-10";
+const CORRELATION_START_KIN = 1;
 
 
 /* =========================================================
@@ -259,26 +259,25 @@ const CORRELATION_START_KIN = 114;
 ========================================================= */
 
 function calculateKin(dateStr) {
+  if (!dateStr || !/^\\d{4}-\\d{2}-\\d{2}$/.test(dateStr)) return 1;
 
-  if (!dateStr) return 1;
+  const [year, month, day] = dateStr.split("-").map(Number);
+  const [startYear, startMonth, startDay] = CORRELATION_START_DATE.split("-").map(Number);
 
-  const startDate =
-    new Date(CORRELATION_START_DATE + "T00:00:00");
+  const birthUtc = Date.UTC(year, month - 1, day);
+  const anchorUtc = Date.UTC(startYear, startMonth - 1, startDay);
 
-  const birthDate =
-    new Date(dateStr + "T00:00:00");
+  const dateCheck = new Date(birthUtc);
+  if (
+    dateCheck.getUTCFullYear() !== year ||
+    dateCheck.getUTCMonth() !== month - 1 ||
+    dateCheck.getUTCDate() !== day
+  ) {
+    return 1;
+  }
 
-  const diffDays =
-    Math.floor(
-      (birthDate - startDate) /
-      (1000 * 60 * 60 * 24)
-    );
-
-  return (
-    ((diffDays + CORRELATION_START_KIN - 1) % 260 + 260)
-    % 260
-  ) + 1;
-
+  const diffDays = Math.round((birthUtc - anchorUtc) / 86400000);
+  return ((diffDays + CORRELATION_START_KIN - 1) % 260 + 260) % 260 + 1;
 }
 
 
