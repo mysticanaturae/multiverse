@@ -11,7 +11,7 @@ const EXPECTED_PROJECT_ID = "galakticni-metulj";
 const DATABASE_URL =
   "https://galakticni-metulj-default-rtdb.firebaseio.com";
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
-const TOKEN_SCOPE = "https://www.googleapis.com/auth/firebase.database";
+const TOKEN_SCOPE = "https://www.googleapis.com/auth/firebase.database https://www.googleapis.com/auth/userinfo.email";
 
 function base64url(value) {
   return Buffer.from(value)
