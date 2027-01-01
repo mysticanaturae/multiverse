@@ -44,7 +44,7 @@ async function getAccessToken(account) {
 }
 
 module.exports = async function handler(req, res) {
-  res.setHeader("Cache-Control", "public, max-age=60, stale-while-revalidate=300");
+  res.setHeader("Cache-Control", "public, max-age=0, s-maxage=60, stale-while-revalidate=300");
   res.setHeader("X-Content-Type-Options", "nosniff");
 
   if (req.method !== "GET") {
