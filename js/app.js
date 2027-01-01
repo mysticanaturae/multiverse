@@ -574,7 +574,7 @@ document.getElementById(
   "kinForm"
 ).addEventListener(
   "submit",
-  event => {
+  async event => {
 
     event.preventDefault();
 
@@ -627,30 +627,32 @@ document.getElementById(
       );
 
 
-    db.ref("users").push({
-
+    const creatorRecord = {
       name,
-
       email,
-
       birthdate,
-
       kin,
-
       kinSystem: "Traditional Maya Tzolk'in",
       correlation: TZOLKIN_CORRELATION,
       calculationVersion: TZOLKIN_CALCULATION_VERSION,
+      createdAt: Date.now()
+    };
 
-      createdAt:
-        Date.now()
 
+    const creatorRef = db.ref("users").push();
+    try {
+      await creatorRef.set(creatorRecord);
+    } catch (error) {
+      console.error("Creator registration failed:", error);
+      alert("Creator Space trenutno ni bilo mogoče shraniti. Tvoji podatki niso bili potrjeni. Poskusi znova.");
+      return;
+    }
+
+    showResultMessage(kin, name, {
+      id: creatorRef.key,
+      email,
+      createdAt: creatorRecord.createdAt
     });
-
-
-    showResultMessage(
-      kin,
-      name
-    );
 
 
     document.getElementById(
