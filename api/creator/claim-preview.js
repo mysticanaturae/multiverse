@@ -133,8 +133,8 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({
         ok: true,
         match: "multiple",
-        count: candidates.length,
-        candidates
+        count: uniqueCandidates.length,
+        candidates: uniqueCandidates
       });
     }
 
@@ -142,7 +142,7 @@ module.exports = async function handler(req, res) {
       ok: true,
       match: "single",
       count: 1,
-      candidate: candidates[0]
+      candidate: uniqueCandidates[0]
     });
   } catch (error) {
     console.error("Authenticated Creator lookup failed:", error.message);
