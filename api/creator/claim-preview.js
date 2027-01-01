@@ -112,9 +112,9 @@ module.exports = async function handler(req, res) {
         createdAt: Number(record.createdAt) || null
       }));
 
-    const candidates = legacyMatches.slice();
+    const candidates = new Map(legacyMatches.map(candidate => [candidate.id, candidate]));
     if (privateRecord && privateRecord.creatorId) {
-      candidates.push({
+      candidates.set(String(privateRecord.creatorId), {
         id: String(privateRecord.creatorId),
         name: String(privateRecord.name || "Creator").slice(0, 120),
         kin: Number(privateRecord.kin) || null,
@@ -124,11 +124,12 @@ module.exports = async function handler(req, res) {
         createdAt: Number(privateRecord.createdAt) || null
       });
     }
+    const uniqueCandidates = Array.from(candidates.values());
 
-    if (!candidates.length) {
+    if (!uniqueCandidates.length) {
       return res.status(200).json({ ok: true, match: "none", count: 0 });
     }
-    if (candidates.length > 1) {
+    if (uniqueCandidates.length > 1) {
       return res.status(200).json({
         ok: true,
         match: "multiple",
