@@ -714,7 +714,25 @@ setInterval(
       return;
     }
 
-    const creator = payload.candidate;
+    // Complete the server-side claim before opening Creator Space.
+    // This also migrates a matching legacy record into the private identity
+    // path when someone visits /creator-space directly with a valid session.
+    const claimResponse = await fetch("/api/creator/claim", {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer " + session.access_token,
+        Accept: "application/json"
+      },
+      cache: "no-store"
+    });
+    const claimPayload = await claimResponse.json().catch(() => ({}));
+    if (!claimResponse.ok || !claimPayload.ok || !claimPayload.creator ||
+        claimPayload.creator.id !== storedId) {
+      window.location.replace("/");
+      return;
+    }
+
+    const creator = claimPayload.creator;
     if (!creator.kin || !creator.name) {
       window.location.replace("/");
       return;
