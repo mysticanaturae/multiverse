@@ -70,6 +70,8 @@ function openCreatorSpace(
      SAVE CREATOR LOCALLY
   ====================================================== */
 
+  localStorage.setItem("blinkitaCreatorId", currentCreator.id);
+
   localStorage.setItem(
     "blinkitaCreatorName",
     currentCreator.name
@@ -161,7 +163,7 @@ function closeCreatorSpace() {
 
 const creatorSpaceClose =
   document.getElementById(
-    "creatorSpaceClose"
+    "creatorSpaceExit"
   );
 
 if (creatorSpaceClose) {
@@ -550,7 +552,8 @@ const originalShowResultMessage =
 window.showResultMessage =
   function(
     kin,
-    name
+    name,
+    creatorData = {}
   ) {
 
     /*
@@ -575,20 +578,12 @@ window.showResultMessage =
       Remember this Creator immediately.
     */
 
-    localStorage.setItem(
-      "blinkitaCreatorName",
-      name || "Creator"
-    );
-
-    localStorage.setItem(
-      "blinkitaCreatorKin",
-      kin
-    );
-
-    localStorage.setItem(
-      "blinkitaCreatorCreatedAt",
-      Date.now()
-    );
+    localStorage.setItem("blinkitaCreatorName", name || "Creator");
+    localStorage.setItem("blinkitaCreatorKin", String(kin));
+    if (creatorData.id) localStorage.setItem("blinkitaCreatorId", creatorData.id);
+    if (creatorData.email) localStorage.setItem("blinkitaCreatorEmail", creatorData.email.trim().toLowerCase());
+    const createdAt = Number(creatorData.createdAt) || Date.now();
+    localStorage.setItem("blinkitaCreatorCreatedAt", String(createdAt));
 
 
     const resultMessageEl =
@@ -640,23 +635,13 @@ window.showResultMessage =
           "click",
           function() {
 
-            openCreatorSpace(
+            openCreatorSpace(kin, {
+              id: creatorData.id || localStorage.getItem("blinkitaCreatorId") || "",
+              name,
+              email: creatorData.email || localStorage.getItem("blinkitaCreatorEmail") || "",
               kin,
-              {
-
-                name,
-
-                kin,
-
-                createdAt:
-                  Number(
-                    localStorage.getItem(
-                      "blinkitaCreatorCreatedAt"
-                    )
-                  )
-
-              }
-            );
+              createdAt
+            });
 
           }
         );
