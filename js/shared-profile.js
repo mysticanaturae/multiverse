@@ -118,7 +118,7 @@
       birthInput.removeAttribute("aria-readonly");
       nameInput.value = "";
       birthInput.value = "";
-      setStatus("BLINKITA račun je odklopljen. Lahko nadaljuješ z ročnim vnosom.", "info");
+      setStatus("Odjavljena si iz skupnega BLINKITA računa. S tem se odjavi tudi dostop do Creator Space-a. Za nadaljevanje se ponovno prijavi; rojstni podatki v MY STAR ORIGIN ostanejo shranjeni.", "info");
     } catch (error) {
       setStatus(error.message || "Odjava ni uspela.", "error");
     }
