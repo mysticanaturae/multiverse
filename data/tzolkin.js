@@ -259,7 +259,7 @@ const CORRELATION_START_KIN = 1;
 ========================================================= */
 
 function calculateKin(dateStr) {
-  if (!dateStr || !/^\\d{4}-\\d{2}-\\d{2}$/.test(dateStr)) return 1;
+  if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return 1;
 
   const [year, month, day] = dateStr.split("-").map(Number);
   const [startYear, startMonth, startDay] = CORRELATION_START_DATE.split("-").map(Number);
