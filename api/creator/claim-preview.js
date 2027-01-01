@@ -79,15 +79,29 @@ module.exports = async function handler(req, res) {
     }
 
     const firebaseToken = await getFirebaseAccessToken(account);
-    const dbResponse = await fetch(FIREBASE_URL + "/users.json", {
-      headers: { Authorization: "Bearer " + firebaseToken },
-      cache: "no-store"
-    });
-    if (!dbResponse.ok) throw new Error("Legacy Creator records could not be read");
-    const records = await dbResponse.json();
-    const email = String(user.email).trim().toLowerCase();
-    const matches = Object.entries(records || {})
-      .filter(([, record]) => record && String(record.email || "").trim().toLowerCase() === email)
+    const [legacyResponse, privateResponse] = await Promise.all([
+      fetch(FIREBASE_URL + "/users.json", {
+        headers: { Authorization: "Bearer " + firebaseToken },
+        cache: "no-store"
+      }),
+      fetch(FIREBASE_URL + "/privateUsers/" + encodeURIComponent(authUser.id) + ".json", {
+        headers: { Authorization: "Bearer " + firebaseToken },
+        cache: "no-store"
+      })
+    ]);
+    if (!legacyResponse.ok || !privateResponse.ok) {
+      throw new Error("Creator records could not be read");
+    }
+    const [records, privateRecord] = await Promise.all([
+      legacyResponse.json(),
+      privateResponse.json()
+    ]);
+
+    const normalizedEmail = String(authUser.email).trim().toLowerCase();
+    const legacyMatches = Object.entries(records || {})
+      .filter(([, record]) =>
+        record && String(record.email || "").trim().toLowerCase() === normalizedEmail
+      )
       .map(([id, record]) => ({
         id,
         name: String(record.name || "Creator").slice(0, 120),
@@ -98,11 +112,37 @@ module.exports = async function handler(req, res) {
         createdAt: Number(record.createdAt) || null
       }));
 
-    if (!matches.length) return res.status(200).json({ ok: true, match: "none", count: 0 });
-    if (matches.length > 1) {
-      return res.status(200).json({ ok: true, match: "multiple", count: matches.length, candidates: matches });
+    const candidates = legacyMatches.slice();
+    if (privateRecord && privateRecord.creatorId) {
+      candidates.push({
+        id: String(privateRecord.creatorId),
+        name: String(privateRecord.name || "Creator").slice(0, 120),
+        kin: Number(privateRecord.kin) || null,
+        kinSystem: privateRecord.kinSystem || null,
+        correlation: privateRecord.correlation || null,
+        calculationVersion: privateRecord.calculationVersion || null,
+        createdAt: Number(privateRecord.createdAt) || null
+      });
     }
-    return res.status(200).json({ ok: true, match: "single", count: 1, candidate: matches[0] });
+
+    if (!candidates.length) {
+      return res.status(200).json({ ok: true, match: "none", count: 0 });
+    }
+    if (candidates.length > 1) {
+      return res.status(200).json({
+        ok: true,
+        match: "multiple",
+        count: candidates.length,
+        candidates
+      });
+    }
+
+    return res.status(200).json({
+      ok: true,
+      match: "single",
+      count: 1,
+      candidate: candidates[0]
+    });
   } catch (error) {
     console.error("Authenticated Creator lookup failed:", error.message);
     return res.status(503).json({ ok: false, error: "Povezave s starim Creator zapisom trenutno ni mogoče preveriti." });
