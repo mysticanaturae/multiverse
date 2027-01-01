@@ -662,7 +662,6 @@ function showResultMessage(
   const createdAt = Number(creatorData.createdAt) || Date.now();
   if (creatorData.id) localStorage.setItem("blinkitaCreatorId", creatorData.id);
   localStorage.setItem("blinkitaCreatorName", name || "Creator");
-  localStorage.setItem("blinkitaCreatorEmail", String(creatorData.email || "").trim().toLowerCase());
   localStorage.setItem("blinkitaCreatorKin", String(kin));
   localStorage.setItem("blinkitaCreatorCreatedAt", String(createdAt));
 
