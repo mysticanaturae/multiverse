@@ -102,7 +102,18 @@ module.exports = async function handler(req, res) {
     );
 
     if (!databaseResponse.ok) {
-      throw new Error("Firebase Realtime Database access check failed");
+      const responseText = await databaseResponse.text().catch(() => "");
+      // Log only the HTTP status and a short, non-secret Firebase error message.
+      // Never log tokens, service-account fields, or database records.
+      const safeMessage = responseText
+        .replace(/"(?:access_token|private_key|client_email)"\s*:\s*"[^"]*"/gi, '"[redacted]"')
+        .slice(0, 240);
+      throw new Error(
+        "Firebase Realtime Database access check failed (HTTP " +
+        databaseResponse.status +
+        (safeMessage ? "; " + safeMessage : "") +
+        ")"
+      );
     }
 
     return res.status(200).json({
