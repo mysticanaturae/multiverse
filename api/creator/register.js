@@ -140,7 +140,8 @@ module.exports = async function handler(req, res) {
       correlation: "GMT 584283",
       calculationVersion: "traditional-gmt584283-v1",
       createdAt,
-      supabaseUserId: user.id
+      supabaseUserId: user.id,
+      privacyConsentAt: Date.now()
     };
 
     const updateResponse = await fetch(DATABASE_URL + "/.json", {
