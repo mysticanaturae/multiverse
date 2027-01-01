@@ -689,10 +689,7 @@ setInterval(
 
     if (
       currentCreator &&
-      creatorSpaceOverlay &&
-      creatorSpaceOverlay.classList.contains(
-        "active"
-      )
+      (!creatorSpaceOverlay || creatorSpaceOverlay.classList.contains("active"))
     ) {
 
       updateLivingButterfly();
