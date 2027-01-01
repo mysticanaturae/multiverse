@@ -84,7 +84,7 @@ module.exports = async function handler(req, res) {
         headers: { Authorization: "Bearer " + firebaseToken },
         cache: "no-store"
       }),
-      fetch(FIREBASE_URL + "/privateUsers/" + encodeURIComponent(authUser.id) + ".json", {
+      fetch(FIREBASE_URL + "/privateUsers/" + encodeURIComponent(user.id) + ".json", {
         headers: { Authorization: "Bearer " + firebaseToken },
         cache: "no-store"
       })
@@ -97,7 +97,7 @@ module.exports = async function handler(req, res) {
       privateResponse.json()
     ]);
 
-    const normalizedEmail = String(authUser.email).trim().toLowerCase();
+    const normalizedEmail = String(user.email).trim().toLowerCase();
     const legacyMatches = Object.entries(records || {})
       .filter(([, record]) =>
         record && String(record.email || "").trim().toLowerCase() === normalizedEmail
@@ -114,7 +114,7 @@ module.exports = async function handler(req, res) {
 
     let uniqueCandidates;
     if (privateRecord) {
-      if (privateRecord.supabaseUserId !== authUser.id || !privateRecord.creatorId) {
+      if (privateRecord.supabaseUserId !== user.id || !privateRecord.creatorId) {
         return res.status(409).json({
           ok: false,
           error: "Ta BLINKITA identiteta je povezana z zapisom, ki zahteva ročno preverjanje."
