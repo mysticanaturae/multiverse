@@ -599,7 +599,7 @@ document.getElementById(
           "Content-Type": "application/json",
           Accept: "application/json"
         },
-        body: JSON.stringify({ name, birthdate }),
+        body: JSON.stringify({ name, birthdate, consent: true }),
         cache: "no-store"
       });
       const payload = await response.json().catch(() => ({}));
