@@ -581,40 +581,44 @@ document.getElementById(
     }
 
 
-    const kin =
-      calculateKin(
-        birthdate
-      );
-
-
-    const creatorRecord = {
-      name,
-      email,
-      birthdate,
-      kin,
-      kinSystem: "Traditional Maya Tzolk'in",
-      correlation: TZOLKIN_CORRELATION,
-      calculationVersion: TZOLKIN_CALCULATION_VERSION,
-      createdAt: Date.now()
-    };
-
-
-    const creatorRef = db.ref("users").push();
     try {
-      await creatorRef.set(creatorRecord);
+      if (!window.YOUNIQUE || !window.YOUNIQUE.client) {
+        throw new Error("BLINKITA prijavni modul se ni naložil.");
+      }
+      const { data: authData, error: authError } = await window.YOUNIQUE.client().auth.getSession();
+      if (authError) throw authError;
+      const session = authData && authData.session;
+      if (!session || !session.access_token) {
+        throw new Error("Pred ustvarjanjem Creator Space-a se najprej prijavi v svoj BLINKITA račun.");
+      }
 
+      const response = await fetch("/api/creator/register", {
+        method: "POST",
+        headers: {
+          Authorization: "Bearer " + session.access_token,
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({ name, birthdate }),
+        cache: "no-store"
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok || !payload.ok || !payload.creator) {
+        throw new Error(payload.error || "Creator Space trenutno ni bilo mogoče ustvariti.");
+      }
+
+      const creator = payload.creator;
       await loadPublicCreators();
+      showResultMessage(creator.kin, creator.name, {
+        id: creator.id,
+        email: String(session.user && session.user.email || "").trim().toLowerCase(),
+        createdAt: creator.createdAt
+      });
     } catch (error) {
       console.error("Creator registration failed:", error);
-      alert("Creator Space trenutno ni bilo mogoče shraniti. Tvoji podatki niso bili potrjeni. Poskusi znova.");
+      alert(error.message || "Creator Space trenutno ni bilo mogoče varno shraniti. Poskusi znova.");
       return;
     }
-
-    showResultMessage(kin, name, {
-      id: creatorRef.key,
-      email,
-      createdAt: creatorRecord.createdAt
-    });
 
 
     document.getElementById(
