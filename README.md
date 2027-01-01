@@ -27,6 +27,10 @@ The browser must not contain the Firebase service-account key or directly read p
 
 When a visitor connects a BLINKITA account, `js/shared-profile.js` requests the read-only birth profile from the MY STAR ORIGIN API. If a valid profile exists, the name and birth date are populated and locked in the Multiverse form. The visitor can still use manual entry when no shared birth profile is available.
 
+## Membership boundary
+
+The current Multiverse code reuses the shared BLINKITA Supabase login and preserves a selected `BASIC`, `ADVANCED`, `PREMIUM`, or `VIP` plan in the login/registration redirect. This is only a navigation handoff. It does not read or validate an active membership, payment status, renewal date, or feature entitlement. No paid-feature access may be granted from the `plan` query string, Creator identity, or browser storage. Before introducing paid features, connect a server-verified entitlement check to the authoritative BLINKITA membership source and define the fallback behavior for expired, pending, or cancelled memberships.
+
 ## Intro journey
 
 The intro appears before the existing application for a new visitor. It is stored in `localStorage`, so returning users do not have to repeat it. For testing, open the page with `?intro=1`.
