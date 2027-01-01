@@ -12,7 +12,7 @@ const creatorSpaceOverlay =
   document.getElementById("creatorSpaceOverlay");
 
 const creatorSpaceIdentity =
-  document.getElementById("creatorSpaceIdentity");
+  document.getElementById("creatorName");
 
 
 /* =========================================================
@@ -32,6 +32,11 @@ function openCreatorSpace(
 ) {
 
   currentCreator = {
+
+    id:
+      creatorData?.id ||
+      localStorage.getItem("blinkitaCreatorId") ||
+      "",
 
     kin:
       Number(creatorNumber) || 1,
@@ -481,169 +486,58 @@ function createPersonalPortal(
 ========================================================= */
 
 function updateLivingButterfly() {
+  const state = getLivingButterflyState();
 
-  const state =
-    getLivingButterflyState();
+  const setText = (id, value) => {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value;
+  };
 
-
-  /* =======================================================
-     STATUS
-  ====================================================== */
-
-  const cycleEl =
-    document.getElementById(
-      "livingButterflyCycle"
-    );
-
-  const dayEl =
-    document.getElementById(
-      "livingButterflyDay"
-    );
-
-  const progressNumber =
-    document.getElementById(
-      "livingButterflyProgressNumber"
-    );
-
-  const progressFill =
-    document.getElementById(
-      "livingButterflyProgressFill"
-    );
-
-  const message =
-    document.getElementById(
-      "livingButterflyMessage"
-    );
-
-
-  if (cycleEl) {
-
-    cycleEl.textContent =
-      `CYCLE ${state.cycle}`;
-
-  }
-
-
-  if (dayEl) {
-
-    dayEl.textContent =
-      `DAY ${state.day} / 260`;
-
-  }
-
-
-  if (progressNumber) {
-
-    progressNumber.textContent =
-      `${state.day} / 260`;
-
-  }
-
-
-  if (progressFill) {
-
-    progressFill.style.width =
-      `${(state.day / 260) * 100}%`;
-
-  }
-
-
-  /* =======================================================
-     ACTIVATE PORTALS
-  ====================================================== */
-
-  const portals =
-    document.querySelectorAll(
-      ".personal-portal"
-    );
-
-
-  portals.forEach(
-    portal => {
-
-      const kin =
-        Number(
-          portal.dataset.kin
-        );
-
-
-      portal.classList.remove(
-        "personal-awakened"
-      );
-
-
-      portal.classList.remove(
-        "personal-today"
-      );
-
-
-      portal.removeAttribute(
-        "data-cycle"
-      );
-
-
-      /*
-        All positions up to today's
-        position are activated.
-      */
-
-      if (
-        kin <= state.day
-      ) {
-
-        portal.classList.add(
-          "personal-awakened"
-        );
-
-        portal.dataset.cycle =
-          state.cycle;
-
-      }
-
-
-      /*
-        Today's energy receives an
-        additional living glow.
-      */
-
-      if (
-        kin === state.day
-      ) {
-
-        portal.classList.add(
-          "personal-today"
-        );
-
-      }
-
-    }
+  setText("creatorCycleIndicator", `CYCLE ${state.cycle}`);
+  setText("creatorCycle", state.cycle);
+  setText("creatorDay", state.day);
+  setText("butterflyProgressNumber", state.day);
+  setText("butterflyProgressPercent", `${((state.day / 260) * 100).toFixed(1)}%`);
+  setText("butterflyProgressText", `${state.day}. energija se danes prebuja.`);
+  setText("journeyCycleNumber", state.cycle);
+  setText(
+    "journeyMessage",
+    state.day === 260
+      ? "Danes se zaključuje tvoj 260-dnevni cikel."
+      : `Tvoje osebno potovanje je na dnevu ${state.day} od 260.`
   );
 
+  const progressFill = document.getElementById("butterflyProgressFill");
+  if (progressFill) progressFill.style.width = `${(state.day / 260) * 100}%`;
 
-  /* =======================================================
-     MESSAGE
-  ====================================================== */
+  document.querySelectorAll(".personal-portal").forEach(portal => {
+    const kin = Number(portal.dataset.kin);
+    portal.classList.toggle("personal-awakened", kin <= state.day);
+    portal.classList.toggle("personal-today", kin === state.day);
+    if (kin <= state.day) portal.dataset.cycle = state.cycle;
+    else portal.removeAttribute("data-cycle");
+  });
 
-  if (message) {
+  const now = new Date();
+  const localDate = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, "0"),
+    String(now.getDate()).padStart(2, "0")
+  ].join("-");
+  const dailyKin = calculateKin(localDate);
+  const daily = getKinData(dailyKin);
+  const readableDate = new Intl.DateTimeFormat("sl-SI", {
+    day: "numeric", month: "long", year: "numeric"
+  }).format(now);
 
-    if (
-      state.day === 1
-    ) {
-
-      message.textContent =
-        `Danes se prebuja prva energija · CYCLE ${state.cycle}.`;
-
-    } else {
-
-      message.textContent =
-        `Danes se prebuja energija ${state.day} · CYCLE ${state.cycle}.`;
-
-    }
-
-  }
-
+  setText("creatorTodayDate", readableDate);
+  setText("creatorTodayEnergy", `Kin ${dailyKin} · Ton ${daily.tone}`);
+  setText("creatorTodaySign", daily.fullSign);
+  setText("creatorTodayDescription", `${daily.toneDescription} ${daily.signDescription}`);
+  setText("currentEnergyNumber", dailyKin);
+  setText("currentEnergyName", `${daily.tone} · ${daily.sign}`);
+  setText("currentEnergyDescription", `${daily.toneDescription} ${daily.signDescription}`);
 }
-
 
 /* =========================================================
    AFTER CREATOR REGISTRATION
@@ -808,3 +702,33 @@ setInterval(
   },
   60 * 1000
 );
+
+
+/* =========================================================
+   RESTORE CREATOR SPACE FROM THE SELECTED CREATOR RECORD
+========================================================= */
+
+(function restoreCreatorSpace() {
+  const kin = Number(localStorage.getItem("blinkitaCreatorKin"));
+  const name = localStorage.getItem("blinkitaCreatorName");
+  const email = localStorage.getItem("blinkitaCreatorEmail") || "";
+  const id = localStorage.getItem("blinkitaCreatorId") || "";
+  const createdAt = Number(localStorage.getItem("blinkitaCreatorCreatedAt"));
+
+  if (!kin || !name) {
+    window.location.replace("/");
+    return;
+  }
+
+  const creatorName = document.getElementById("creatorName");
+  const creatorKin = document.getElementById("creatorKin");
+  if (creatorName) creatorName.textContent = name;
+  if (creatorKin) creatorKin.textContent = kin;
+
+  openCreatorSpace(kin, {
+    id,
+    name,
+    email,
+    createdAt: createdAt || Date.now()
+  });
+})();
