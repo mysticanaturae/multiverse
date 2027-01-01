@@ -100,10 +100,20 @@
         }
 
         const verifiedEmail = String(session.user && session.user.email || "").trim().toLowerCase();
-        rememberCreator({
-          ...creator,
-          email: verifiedEmail
+        const claimResponse = await fetch("/api/creator/claim", {
+          method: "POST",
+          headers: {
+            Authorization: "Bearer " + session.access_token,
+            Accept: "application/json"
+          },
+          cache: "no-store"
         });
+        const claimPayload = await claimResponse.json().catch(() => ({}));
+        if (!claimResponse.ok || !claimPayload.ok || !claimPayload.creator ||
+            claimPayload.creator.id !== creator.id) {
+          throw new Error(claimPayload.error || "Creator Space-a ni bilo mogoče povezati z BLINKITA računom.");
+        }
+        rememberCreator(claimPayload.creator);
         setMessage("Identiteta je preverjena. Odpiram tvoj obstoječi Creator Space ...", "creator-access-success");
         window.setTimeout(function () {
           window.location.href = "/creator-space";
@@ -187,9 +197,28 @@
             button.type = "button";
             button.textContent = "ENTER MY CREATOR SPACE";
             result.append(heading, detail, button);
-            button.addEventListener("click", function () {
-              rememberCreator({ ...existing, email: verifiedEmail });
-              window.location.href = "/creator-space";
+            button.addEventListener("click", async function () {
+              button.disabled = true;
+              try {
+                const claimResponse = await fetch("/api/creator/claim", {
+                  method: "POST",
+                  headers: {
+                    Authorization: "Bearer " + session.access_token,
+                    Accept: "application/json"
+                  },
+                  cache: "no-store"
+                });
+                const claimPayload = await claimResponse.json().catch(() => ({}));
+                if (!claimResponse.ok || !claimPayload.ok || !claimPayload.creator ||
+                    claimPayload.creator.id !== existing.id) {
+                  throw new Error(claimPayload.error || "Creator Space-a ni bilo mogoče povezati z BLINKITA računom.");
+                }
+                rememberCreator(claimPayload.creator);
+                window.location.href = "/creator-space";
+              } catch (claimError) {
+                button.disabled = false;
+                if (result) result.textContent = claimError.message || "Povezava Creator Space-a ni uspela.";
+              }
             });
           }
           return;
