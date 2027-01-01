@@ -74,40 +74,63 @@
 
   if (enterButton) {
     enterButton.addEventListener("click", async function () {
-      const email = normalizedEmail(emailInput && emailInput.value);
       setMessage("", "");
-
-      if (!email) {
-        setMessage("Vnesi e-pošto, ki si jo uporabil_a pri ustvarjanju Creator Space-a.", "creator-access-error");
-        return;
-      }
-
       enterButton.disabled = true;
-      setMessage("Iščem tvoj obstoječi Creator Space ...", "");
 
       try {
-        const matches = await findCreatorsByEmail(email);
-        const creator = matches[0];
+        if (!window.YOUNIQUE || !window.YOUNIQUE.client) {
+          throw new Error("BLINKITA prijavni modul se ni naložil. Osveži stran.");
+        }
 
-        if (!creator) {
-          setMessage("Za ta e-poštni naslov še ne najdem Creator Space-a. Najprej ustvari svoj prostor.", "creator-access-error");
+        const { data, error } = await window.YOUNIQUE.client().auth.getSession();
+        if (error) throw error;
+        const session = data && data.session;
+        if (!session || !session.access_token) {
+          setMessage("Najprej poveži svoj BLINKITA račun v razdelku MY STAR ORIGIN zgoraj. Tako lahko varno preverim, kateri Creator Space pripada tvojemu računu.", "creator-access-error");
           return;
         }
 
-        if (!creator.kin) {
-          setMessage("Creator zapis obstaja, vendar nima shranjene številke portala. Potrebna je pomoč podpore.", "creator-access-error");
+        setMessage("Preverjam tvojo BLINKITA identiteto in stari Creator zapis ...", "");
+        const response = await fetch("/api/creator/claim-preview", {
+          method: "POST",
+          headers: {
+            Authorization: "Bearer " + session.access_token,
+            Accept: "application/json"
+          },
+          cache: "no-store"
+        });
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok || !payload.ok) {
+          throw new Error(payload.error || "Creator Space trenutno ni mogoče preveriti.");
+        }
+
+        if (payload.match === "none") {
+          setMessage("Za potrjeni e-poštni naslov BLINKITA računa še ne najdem starega Creator Space-a. Ustvarjanje novega prostora bomo povezali v naslednjem koraku.", "creator-access-error");
           return;
         }
 
-        if (matches.length > 1) {
-          console.warn("Multiple Creator records share this email; using the most recently created record.", matches.map(item => item.id));
+        if (payload.match === "multiple") {
+          setMessage("Našel sem več starih Creator zapisov za ta račun. Zaradi varnosti jih ne bom izbral samodejno. Potrebna je ročna razjasnitev.", "creator-access-error");
+          return;
         }
 
-        setMessage("Creator Space je najden. Odpiram tvoj obstoječi prostor ...", "creator-access-success");
-        setTimeout(() => openCreatorSpace(creator), 350);
+        const creator = payload.candidate;
+        if (!creator || !creator.id || !creator.kin) {
+          throw new Error("Creator zapis nima vseh potrebnih podatkov. Potrebna je pomoč podpore.");
+        }
+
+        const verifiedEmail = String(session.user && session.user.email || "").trim().toLowerCase();
+        rememberCreator({
+          ...creator,
+          email: verifiedEmail
+        });
+        setMessage("Identiteta je preverjena. Odpiram tvoj obstoječi Creator Space ...", "creator-access-success");
+        window.setTimeout(function () {
+          window.location.href = "/creator-space";
+        }, 350);
       } catch (error) {
-        console.error("Creator lookup failed:", error);
-        setMessage("Pri iskanju Creator Space-a je prišlo do napake. Poskusi znova.", "creator-access-error");
+        console.error("Authenticated Creator lookup failed:", error);
+        setMessage(error.message || "Pri preverjanju Creator Space-a je prišlo do napake. Poskusi znova.", "creator-access-error");
       } finally {
         enterButton.disabled = false;
       }
