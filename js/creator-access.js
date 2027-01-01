@@ -38,7 +38,7 @@
     if (!snapshot.exists()) return [];
 
     return Object.entries(snapshot.val())
-      .map(([id, record]) => ({ ...record, id }))
+      .map(([id, record]) => ({ ...(record || {}), id }))
       .filter(record => normalizedEmail(record.email) === normalized)
       .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
   }
@@ -48,6 +48,7 @@
     localStorage.setItem("blinkitaCreatorKin", String(creator.kin));
     localStorage.setItem("blinkitaCreatorName", creator.name || "Creator");
     localStorage.setItem("blinkitaCreatorEmail", normalizedEmail(creator.email));
+    localStorage.setItem("blinkitaCreatorCreatedAt", String(Number(creator.createdAt) || Date.now()));
   }
 
   function openCreatorSpace(creator) {
