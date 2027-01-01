@@ -19,6 +19,18 @@ GMT 584283, with the anchor `2026-10-10 = Kin 1`.
 
 Invalid dates such as `2027-02-30` must be rejected by the server.
 
+## Shared MY STAR ORIGIN profile
+
+- [ ] MY STAR ORIGIN profile API accepts requests from `https://multiverse.blinkita.com` and rejects unauthorised origins.
+- [ ] Request without a BLINKITA access token returns HTTP 401 and no profile data.
+- [ ] Authenticated request returns only the signed-in user's latest saved natal profile.
+- [ ] A valid shared birth date is populated and locked in the Multiverse form.
+- [ ] If no saved MY STAR ORIGIN profile exists, manual entry remains available.
+- [ ] If profile loading fails, manual entry remains available and the error is visible.
+- [ ] Signing out clearly explains that the shared BLINKITA session and Creator Space access are also ended.
+- [ ] Manual name and birth-date values entered before linking are restored after sign-out.
+- [ ] Birth data remains stored in MY STAR ORIGIN after signing out of Multiverse.
+
 ## Registration and identity
 
 - [ ] Logged-out visitor cannot create a Creator.
