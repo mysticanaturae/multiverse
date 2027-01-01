@@ -40,6 +40,7 @@ Invalid dates such as `2027-02-30` must be rejected by the server.
 - [ ] A different BLINKITA UID cannot read or claim another user's private profile.
 - [ ] Editing localStorage Creator ID or Kin does not grant access.
 - [ ] Direct visit to `/creator-space` without a valid session redirects to the public page.
+- [ ] Direct visit to `/creator-space` with a valid session completes the server-side claim before opening the space, including migration of a matching legacy record.
 - [ ] A valid session opens only the Creator ID linked to that authenticated user.
 
 ## Public directory and privacy
