@@ -50,9 +50,6 @@ function openCreatorSpace(
 
     email:
       creatorData?.email ||
-      localStorage.getItem(
-        "blinkitaCreatorEmail"
-      ) ||
       "",
 
     createdAt:
