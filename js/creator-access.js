@@ -1,468 +1,176 @@
-﻿/* =========================================================
-   BLINKITA CREATOR ACCESS ENGINEâ„˘
-   PUBLIC MULTIVERSE â†’ CREATOR SPACE
-========================================================= */
-
-
 /* =========================================================
-   ELEMENTS
+   BLINKITA MULTIVERSE — CREATOR ACCESS
+   Reuse existing Firebase Creator records; never duplicate
 ========================================================= */
 
-const creatorAccessCreate =
-  document.getElementById("creatorAccessCreate");
+(function () {
+  "use strict";
 
-const creatorAccessReturnButton =
-  document.getElementById("creatorAccessReturnButton");
+  const createButton = document.getElementById("creatorAccessCreate");
+  const returnButton = document.getElementById("creatorAccessReturnButton");
+  const returnPanel = document.getElementById("creatorAccessReturn");
+  const enterButton = document.getElementById("creatorAccessEnter");
+  const emailInput = document.getElementById("creatorAccessEmail");
+  const message = document.getElementById("creatorAccessMessage");
+  const form = document.getElementById("kinForm");
 
-const creatorAccessReturn =
-  document.getElementById("creatorAccessReturn");
+  function normalizedEmail(value) {
+    return String(value || "").trim().toLowerCase();
+  }
 
-const creatorAccessEnter =
-  document.getElementById("creatorAccessEnter");
+  function setMessage(text, type) {
+    if (!message) return;
+    message.textContent = text;
+    message.className = type || "";
+  }
 
-const creatorAccessEmail =
-  document.getElementById("creatorAccessEmail");
+  /*
+   * Read records with their Firebase keys. The key is the stable
+   * Creator ID; it must not be inferred from a record field.
+   * The case-insensitive fallback also finds older records whose
+   * email was stored with uppercase characters.
+   */
+  async function findCreatorsByEmail(email) {
+    const normalized = normalizedEmail(email);
+    if (!normalized) return [];
 
-const creatorAccessMessage =
-  document.getElementById("creatorAccessMessage");
+    const snapshot = await db.ref("users").once("value");
+    if (!snapshot.exists()) return [];
 
+    return Object.entries(snapshot.val())
+      .map(([id, record]) => ({ ...record, id }))
+      .filter(record => normalizedEmail(record.email) === normalized)
+      .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+  }
 
-/* =========================================================
-   CREATE CREATOR SPACE
-   Scroll to registration form
-========================================================= */
+  function rememberCreator(creator) {
+    localStorage.setItem("blinkitaCreatorId", creator.id);
+    localStorage.setItem("blinkitaCreatorKin", String(creator.kin));
+    localStorage.setItem("blinkitaCreatorName", creator.name || "Creator");
+    localStorage.setItem("blinkitaCreatorEmail", normalizedEmail(creator.email));
+  }
 
-if (creatorAccessCreate) {
+  function openCreatorSpace(creator) {
+    rememberCreator(creator);
+    window.location.href = "/creator-space";
+  }
 
-  creatorAccessCreate.addEventListener(
-    "click",
-    function() {
+  if (createButton && form) {
+    createButton.addEventListener("click", function () {
+      form.scrollIntoView({ behavior: "smooth", block: "center" });
+      const nameInput = document.getElementById("name");
+      if (nameInput) setTimeout(() => nameInput.focus(), 500);
+    });
+  }
 
-      const form =
-        document.getElementById("kinForm");
+  if (returnButton && returnPanel) {
+    returnButton.addEventListener("click", function () {
+      const opening = returnPanel.style.display !== "block";
+      returnPanel.style.display = opening ? "block" : "none";
+      if (opening && emailInput) emailInput.focus();
+    });
+  }
 
-      if (!form) return;
-
-      form.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-      });
-
-      const nameInput =
-        document.getElementById("name");
-
-      if (nameInput) {
-
-        setTimeout(function() {
-
-          nameInput.focus();
-
-        }, 500);
-
-      }
-
-    }
-  );
-
-}
-
-
-/* =========================================================
-   RETURN TO CREATOR SPACE
-========================================================= */
-
-if (creatorAccessReturnButton) {
-
-  creatorAccessReturnButton.addEventListener(
-    "click",
-    function() {
-
-      if (!creatorAccessReturn) return;
-
-      const visible =
-        creatorAccessReturn.style.display === "block";
-
-      creatorAccessReturn.style.display =
-        visible ? "none" : "block";
-
-      if (!visible && creatorAccessEmail) {
-
-        creatorAccessEmail.focus();
-
-      }
-
-    }
-  );
-
-}
-
-
-/* =========================================================
-   ENTER EXISTING CREATOR SPACE
-========================================================= */
-
-if (creatorAccessEnter) {
-
-  creatorAccessEnter.addEventListener(
-    "click",
-    function() {
-
-      const email =
-        creatorAccessEmail
-          ? creatorAccessEmail.value
-              .trim()
-              .toLowerCase()
-          : "";
-
-
-      if (creatorAccessMessage) {
-
-        creatorAccessMessage.textContent = "";
-
-      }
-
+  if (enterButton) {
+    enterButton.addEventListener("click", async function () {
+      const email = normalizedEmail(emailInput && emailInput.value);
+      setMessage("", "");
 
       if (!email) {
+        setMessage("Vnesi e-pošto, ki si jo uporabil_a pri ustvarjanju Creator Space-a.", "creator-access-error");
+        return;
+      }
 
-        if (creatorAccessMessage) {
+      enterButton.disabled = true;
+      setMessage("Iščem tvoj obstoječi Creator Space ...", "");
 
-          creatorAccessMessage.textContent =
-            "Vnesi email, ki si ga uporabil_a pri ustvarjanju Creator Space-a.";
+      try {
+        const matches = await findCreatorsByEmail(email);
+        const creator = matches[0];
 
-          creatorAccessMessage.className =
-            "creator-access-error";
-
+        if (!creator) {
+          setMessage("Za ta e-poštni naslov še ne najdem Creator Space-a. Najprej ustvari svoj prostor.", "creator-access-error");
+          return;
         }
 
+        if (!creator.kin) {
+          setMessage("Creator zapis obstaja, vendar nima shranjene številke portala. Potrebna je pomoč podpore.", "creator-access-error");
+          return;
+        }
+
+        if (matches.length > 1) {
+          console.warn("Multiple Creator records share this email; using the most recently created record.", matches.map(item => item.id));
+        }
+
+        setMessage("Creator Space je najden. Odpiram tvoj obstoječi prostor ...", "creator-access-success");
+        setTimeout(() => openCreatorSpace(creator), 350);
+      } catch (error) {
+        console.error("Creator lookup failed:", error);
+        setMessage("Pri iskanju Creator Space-a je prišlo do napake. Poskusi znova.", "creator-access-error");
+      } finally {
+        enterButton.disabled = false;
+      }
+    });
+  }
+
+  /*
+   * Capture the registration submit before the main app handler.
+   * If this email already exists, offer the existing space instead
+   * of creating a second Firebase record.
+   */
+  if (form) {
+    form.addEventListener("submit", async function (event) {
+      const emailField = document.getElementById("email");
+      const email = normalizedEmail(emailField && emailField.value);
+
+      if (!email || form.dataset.allowSubmit === "true") {
+        if (form.dataset.allowSubmit === "true") form.dataset.allowSubmit = "";
         return;
-
       }
 
+      event.preventDefault();
+      event.stopImmediatePropagation();
 
-      if (creatorAccessMessage) {
+      const submitButton = form.querySelector('button[type="submit"]');
+      if (submitButton) submitButton.disabled = true;
 
-        creatorAccessMessage.textContent =
-          "đźŚ€ Iskanje tvojega Creator Space-aâ€¦";
+      try {
+        const matches = await findCreatorsByEmail(email);
+        if (matches.length) {
+          const existing = matches[0];
+          const result = document.getElementById("resultMessage");
+          if (!result) return;
 
-        creatorAccessMessage.className = "";
+          result.style.display = "block";
+          result.innerHTML = "";
 
+          const heading = document.createElement("strong");
+          heading.textContent = "Ta e-poštni naslov že ima Creator Space.";
+          const detail = document.createElement("p");
+          detail.textContent = "Tvoj obstoječi Creator Portal: " + existing.kin;
+          const button = document.createElement("button");
+          button.id = "existingCreatorButton";
+          button.className = "creator-access-button creator-access-primary";
+          button.type = "button";
+          button.textContent = "ENTER MY CREATOR SPACE";
+
+          result.append(heading, detail, button);
+          button.addEventListener("click", () => openCreatorSpace(existing));
+          return;
+        }
+
+        form.dataset.allowSubmit = "true";
+        form.requestSubmit();
+      } catch (error) {
+        console.error("Duplicate Creator check failed:", error);
+        const result = document.getElementById("resultMessage");
+        if (result) {
+          result.style.display = "block";
+          result.textContent = "Pred ustvarjanjem Creator Space-a trenutno ne morem preveriti obstoječega zapisa. Poskusi znova.";
+        }
+      } finally {
+        if (submitButton) submitButton.disabled = false;
       }
-
-
-      db.ref("users")
-        .orderByChild("email")
-        .equalTo(email)
-        .once("value")
-        .then(function(snapshot) {
-
-
-          /* ===============================================
-             CREATOR NOT FOUND
-          =============================================== */
-
-          if (!snapshot.exists()) {
-
-            if (creatorAccessMessage) {
-
-              creatorAccessMessage.innerHTML =
-                "Tega emaila Ĺˇe ne najdem.<br>" +
-                "Najprej ustvari svoj Creator Space.";
-
-              creatorAccessMessage.className =
-                "creator-access-error";
-
-            }
-
-            return;
-
-          }
-
-
-          /* ===============================================
-             FIND CREATOR
-          =============================================== */
-
-          const records =
-            Object.values(snapshot.val());
-
-          const creator =
-            records[0];
-
-
-          if (!creator || !creator.kin) {
-
-            if (creatorAccessMessage) {
-
-              creatorAccessMessage.textContent =
-                "Creator Space za ta zapis ni na voljo.";
-
-              creatorAccessMessage.className =
-                "creator-access-error";
-
-            }
-
-            return;
-
-          }
-
-
-          /* ===============================================
-             SUCCESS
-          =============================================== */
-
-          if (creatorAccessMessage) {
-
-            creatorAccessMessage.innerHTML =
-              `đź¦‹ Welcome back, ${creator.name || "Creator"}!`;
-
-            creatorAccessMessage.className =
-              "creator-access-success";
-
-          }
-
-
-          /*
-            Store the Creator information locally.
-
-            Creator Space will use this information
-            to load the correct personal world.
-          */
-
-          localStorage.setItem(
-            "blinkitaCreatorId",
-            creator.id || ""
-          );
-
-          localStorage.setItem(
-            "blinkitaCreatorKin",
-            String(creator.kin)
-          );
-
-          localStorage.setItem(
-            "blinkitaCreatorName",
-            creator.name || "Creator"
-          );
-
-          localStorage.setItem(
-            "blinkitaCreatorEmail",
-            creator.email || email
-          );
-
-
-          /* ===============================================
-             OPEN CREATOR SPACE
-          =============================================== */
-
-          setTimeout(function() {
-
-            window.location.href =
-              "/creator-space";
-
-          }, 500);
-
-        })
-
-
-        /* ===============================================
-           ERROR
-        =============================================== */
-
-        .catch(function(error) {
-
-          console.error(error);
-
-          if (creatorAccessMessage) {
-
-            creatorAccessMessage.textContent =
-              "Pri dostopu do Creator Space-a je priĹˇlo do napake.";
-
-            creatorAccessMessage.className =
-              "creator-access-error";
-
-          }
-
-        });
-
-    }
-  );
-
-}
-
-
-/* =========================================================
-   PREVENT DUPLICATE EMAIL
-========================================================= */
-
-const originalKinForm =
-  document.getElementById("kinForm");
-
-
-if (originalKinForm) {
-
-  originalKinForm.addEventListener(
-    "submit",
-    function(e) {
-
-      const emailInput =
-        document.getElementById("email");
-
-      if (!emailInput) return;
-
-
-      const email =
-        emailInput.value
-          .trim()
-          .toLowerCase();
-
-
-      if (!email) return;
-
-
-      /*
-        If this submit has already been approved,
-        allow the original application handler
-        to continue.
-      */
-
-      if (
-        originalKinForm.dataset.allowSubmit ===
-        "true"
-      ) {
-
-        originalKinForm.dataset.allowSubmit =
-          "";
-
-        return;
-
-      }
-
-
-      /*
-        Stop the original submit temporarily
-        while we check Firebase.
-      */
-
-      e.preventDefault();
-
-
-      db.ref("users")
-        .orderByChild("email")
-        .equalTo(email)
-        .once("value")
-        .then(function(snapshot) {
-
-
-          /* ===============================================
-             EMAIL ALREADY EXISTS
-          =============================================== */
-
-          if (snapshot.exists()) {
-
-            const records =
-              Object.values(snapshot.val());
-
-            const existing =
-              records[0];
-
-
-            const message =
-              document.getElementById(
-                "resultMessage"
-              );
-
-
-            if (!message) return;
-
-
-            message.style.display =
-              "block";
-
-
-            message.innerHTML =
-              `<strong>
-                đź¦‹ Ta email Ĺľe ima Creator Space.
-              </strong>
-              <br><br>
-              Creator ${existing.kin}
-              <br><br>
-
-              <button
-                id="existingCreatorButton"
-                class="creator-access-button creator-access-primary"
-                type="button">
-
-                ENTER MY CREATOR SPACE âś¨
-
-              </button>`;
-
-
-            const existingButton =
-              document.getElementById(
-                "existingCreatorButton"
-              );
-
-
-            if (existingButton) {
-
-              existingButton.addEventListener(
-                "click",
-                function() {
-
-                  localStorage.setItem(
-                    "blinkitaCreatorId",
-                    existing.id || ""
-                  );
-
-                  localStorage.setItem(
-                    "blinkitaCreatorKin",
-                    String(existing.kin)
-                  );
-
-                  localStorage.setItem(
-                    "blinkitaCreatorName",
-                    existing.name || "Creator"
-                  );
-
-                  localStorage.setItem(
-                    "blinkitaCreatorEmail",
-                    existing.email || email
-                  );
-
-
-                  window.location.href =
-                    "/creator-space";
-
-                }
-              );
-
-            }
-
-
-            return;
-
-          }
-
-
-          /* ===============================================
-             NEW CREATOR
-          =============================================== */
-
-          originalKinForm.dataset.allowSubmit =
-            "true";
-
-
-          originalKinForm.requestSubmit();
-
-        })
-
-        .catch(function(error) {
-
-          console.error(error);
-
-        });
-
-    },
-    true
-  );
-
-}
+    }, true);
+  }
+})();
