@@ -97,12 +97,47 @@ module.exports = async function handler(req, res) {
     const token = await firebaseToken(account);
     const privateUrl = DATABASE_URL + "/privateUsers/" + encodeURIComponent(user.id) + ".json";
     const existingPrivateResponse = await fetch(privateUrl, {
-      headers: { Authorization: "Bearer " + token }, cache: "no-store"
+      headers: {
+        Authorization: "Bearer " + token,
+        "X-Firebase-ETag": "true"
+      },
+      cache: "no-store"
     });
     if (!existingPrivateResponse.ok) throw new Error("Could not check existing Creator profile");
     const existingPrivate = await existingPrivateResponse.json();
+    const privateEtag = existingPrivateResponse.headers.get("etag");
+
     if (existingPrivate) {
-      return res.status(409).json({ ok: false, error: "Ta BLINKITA račun že ima povezan Creator Space." });
+      if (existingPrivate.supabaseUserId !== user.id || !existingPrivate.creatorId) {
+        return res.status(409).json({ ok: false, error: "Ta BLINKITA račun že ima drugače povezano Creator identiteto." });
+      }
+      const existingPublic = {
+        name: String(existingPrivate.name || "Creator").slice(0, 120),
+        kin: Number(existingPrivate.kin) || 1,
+        kinSystem: existingPrivate.kinSystem || "Traditional Maya Tzolk'in",
+        correlation: existingPrivate.correlation || "GMT 584283",
+        calculationVersion: existingPrivate.calculationVersion || "traditional-gmt584283-v1",
+        createdAt: Number(existingPrivate.createdAt) || Date.now()
+      };
+      const syncResponse = await fetch(
+        DATABASE_URL + "/publicUsers/" + encodeURIComponent(existingPrivate.creatorId) + ".json",
+        {
+          method: "PUT",
+          headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+          body: JSON.stringify(existingPublic)
+        }
+      );
+      if (!syncResponse.ok) throw new Error("Existing public Creator profile could not be synchronized");
+      return res.status(200).json({
+        ok: true,
+        existing: true,
+        creator: {
+          id: String(existingPrivate.creatorId),
+          name: existingPublic.name,
+          kin: existingPublic.kin,
+          createdAt: existingPublic.createdAt
+        }
+      });
     }
 
     const legacyResponse = await fetch(DATABASE_URL + "/users.json", {
@@ -147,18 +182,29 @@ module.exports = async function handler(req, res) {
       privacyConsentAt: Date.now()
     };
 
-    const updateResponse = await fetch(DATABASE_URL + "/.json", {
-      method: "PATCH",
+    const savePrivateResponse = await fetch(privateUrl, {
+      method: "PUT",
       headers: {
         Authorization: "Bearer " + token,
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        ...(privateEtag ? { "if-match": privateEtag } : {})
       },
-      body: JSON.stringify({
-        ["publicUsers/" + creatorId]: publicRecord,
-        ["privateUsers/" + user.id]: privateRecord
-      })
+      body: JSON.stringify(privateRecord)
     });
-    if (!updateResponse.ok) throw new Error("Creator profile could not be saved");
+    if (savePrivateResponse.status === 412) {
+      return res.status(409).json({ ok: false, error: "Creator Space je bil medtem ustvarjen. Osveži stran in poskusi znova." });
+    }
+    if (!savePrivateResponse.ok) throw new Error("Private Creator profile could not be saved");
+
+    const savePublicResponse = await fetch(
+      DATABASE_URL + "/publicUsers/" + encodeURIComponent(creatorId) + ".json",
+      {
+        method: "PUT",
+        headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+        body: JSON.stringify(publicRecord)
+      }
+    );
+    if (!savePublicResponse.ok) throw new Error("Public Creator profile could not be saved");
 
     return res.status(201).json({
       ok: true,
