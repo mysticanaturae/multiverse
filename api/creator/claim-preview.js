@@ -112,9 +112,17 @@ module.exports = async function handler(req, res) {
         createdAt: Number(record.createdAt) || null
       }));
 
-    const candidates = new Map(legacyMatches.map(candidate => [candidate.id, candidate]));
-    if (privateRecord && privateRecord.creatorId) {
-      candidates.set(String(privateRecord.creatorId), {
+    let uniqueCandidates;
+    if (privateRecord) {
+      if (privateRecord.supabaseUserId !== authUser.id || !privateRecord.creatorId) {
+        return res.status(409).json({
+          ok: false,
+          error: "Ta BLINKITA identiteta je povezana z zapisom, ki zahteva ročno preverjanje."
+        });
+      }
+      // A verified private profile is the authoritative link. Old duplicate
+      // records must not block access after a successful claim.
+      uniqueCandidates = [{
         id: String(privateRecord.creatorId),
         name: String(privateRecord.name || "Creator").slice(0, 120),
         kin: Number(privateRecord.kin) || null,
@@ -122,9 +130,10 @@ module.exports = async function handler(req, res) {
         correlation: privateRecord.correlation || null,
         calculationVersion: privateRecord.calculationVersion || null,
         createdAt: Number(privateRecord.createdAt) || null
-      });
+      }];
+    } else {
+      uniqueCandidates = legacyMatches;
     }
-    const uniqueCandidates = Array.from(candidates.values());
 
     if (!uniqueCandidates.length) {
       return res.status(200).json({ ok: true, match: "none", count: 0 });
