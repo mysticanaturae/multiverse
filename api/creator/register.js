@@ -106,6 +106,7 @@ module.exports = async function handler(req, res) {
     if (!existingPrivateResponse.ok) throw new Error("Could not check existing Creator profile");
     const existingPrivate = await existingPrivateResponse.json();
     const privateEtag = existingPrivateResponse.headers.get("etag");
+    if (!privateEtag) throw new Error("Firebase did not provide a concurrency ETag");
 
     if (existingPrivate) {
       if (existingPrivate.supabaseUserId !== user.id || !existingPrivate.creatorId) {
