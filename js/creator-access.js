@@ -24,25 +24,6 @@
     message.className = type || "";
   }
 
-  /*
-   * Read records with their Firebase keys. The key is the stable
-   * Creator ID; it must not be inferred from a record field.
-   * The case-insensitive fallback also finds older records whose
-   * email was stored with uppercase characters.
-   */
-  async function findCreatorsByEmail(email) {
-    const normalized = normalizedEmail(email);
-    if (!normalized) return [];
-
-    const snapshot = await db.ref("users").once("value");
-    if (!snapshot.exists()) return [];
-
-    return Object.entries(snapshot.val())
-      .map(([id, record]) => ({ ...(record || {}), id }))
-      .filter(record => normalizedEmail(record.email) === normalized)
-      .sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
-  }
-
   function rememberCreator(creator) {
     localStorage.setItem("blinkitaCreatorId", creator.id);
     localStorage.setItem("blinkitaCreatorKin", String(creator.kin));
@@ -68,7 +49,7 @@
     returnButton.addEventListener("click", function () {
       const opening = returnPanel.style.display !== "block";
       returnPanel.style.display = opening ? "block" : "none";
-      if (opening && emailInput) emailInput.focus();
+      if (opening && enterButton) enterButton.focus();
     });
   }
 
