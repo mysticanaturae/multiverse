@@ -675,7 +675,8 @@ const resultMessageEl =
 
 function showResultMessage(
   kin,
-  name
+  name,
+  creatorData = {}
 ) {
 
   const data =
@@ -724,6 +725,24 @@ function showResultMessage(
 
   `;
 
+
+  const createdAt = Number(creatorData.createdAt) || Date.now();
+  if (creatorData.id) localStorage.setItem("blinkitaCreatorId", creatorData.id);
+  localStorage.setItem("blinkitaCreatorName", name || "Creator");
+  localStorage.setItem("blinkitaCreatorEmail", String(creatorData.email || "").trim().toLowerCase());
+  localStorage.setItem("blinkitaCreatorKin", String(kin));
+  localStorage.setItem("blinkitaCreatorCreatedAt", String(createdAt));
+
+  const enterButton = document.createElement("button");
+  enterButton.id = "enterCreatorSpaceButton";
+  enterButton.type = "button";
+  enterButton.className = "creator-access-button creator-access-primary";
+  enterButton.textContent = "🦋 ENTER MY CREATOR SPACE ✨";
+  enterButton.addEventListener("click", () => {
+    window.location.href = "/creator-space";
+  });
+  resultMessageEl.appendChild(document.createElement("br"));
+  resultMessageEl.appendChild(enterButton);
 
   setTimeout(
     () => {
