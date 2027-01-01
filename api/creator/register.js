@@ -79,6 +79,9 @@ module.exports = async function handler(req, res) {
     const body = req.body || {};
     const name = String(body.name || "").trim().slice(0, 120);
     const birthdate = String(body.birthdate || "");
+    if (body.consent !== true) {
+      return res.status(400).json({ ok: false, error: "Za ustvarjanje Creator Space-a je potrebno soglasje s politiko zasebnosti." });
+    }
     if (!name || !/^\d{4}-\d{2}-\d{2}$/.test(birthdate)) {
       return res.status(400).json({ ok: false, error: "Vnesi ime in veljaven rojstni datum." });
     }
