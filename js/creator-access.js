@@ -85,7 +85,7 @@
         }
 
         if (payload.match === "none") {
-          setMessage("Za potrjeni e-poštni naslov BLINKITA računa še ne najdem starega Creator Space-a. Ustvarjanje novega prostora bomo povezali v naslednjem koraku.", "creator-access-error");
+          setMessage("Za potrjeni e-poštni naslov še ni Creator Space-a. Ustvari ga lahko v registracijskem obrazcu.", "creator-access-error");
           return;
         }
 
@@ -99,7 +99,6 @@
           throw new Error("Creator zapis nima vseh potrebnih podatkov. Potrebna je pomoč podpore.");
         }
 
-        const verifiedEmail = String(session.user && session.user.email || "").trim().toLowerCase();
         const claimResponse = await fetch("/api/creator/claim", {
           method: "POST",
           headers: {
