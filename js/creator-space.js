@@ -686,30 +686,58 @@ setInterval(
 
 
 /* =========================================================
-   RESTORE CREATOR SPACE FROM THE SELECTED CREATOR RECORD
+   RESTORE CREATOR SPACE — VERIFY SERVER-SIDE IDENTITY
 ========================================================= */
-
-(function restoreCreatorSpace() {
-  const kin = Number(localStorage.getItem("blinkitaCreatorKin"));
-  const name = localStorage.getItem("blinkitaCreatorName");
-  const email = localStorage.getItem("blinkitaCreatorEmail") || "";
-  const id = localStorage.getItem("blinkitaCreatorId") || "";
-  const createdAt = Number(localStorage.getItem("blinkitaCreatorCreatedAt"));
-
-  if (!kin || !name) {
+(async function restoreCreatorSpace() {
+  const storedId = localStorage.getItem("blinkitaCreatorId") || "";
+  if (!storedId) {
     window.location.replace("/");
     return;
   }
 
-  const creatorName = document.getElementById("creatorName");
-  const creatorKin = document.getElementById("creatorKin");
-  if (creatorName) creatorName.textContent = name;
-  if (creatorKin) creatorKin.textContent = kin;
+  try {
+    if (!window.YOUNIQUE || !window.YOUNIQUE.client) {
+      throw new Error("BLINKITA authentication is unavailable");
+    }
 
-  openCreatorSpace(kin, {
-    id,
-    name,
-    email,
-    createdAt: createdAt || Date.now()
-  });
+    const { data, error } = await window.YOUNIQUE.client().auth.getSession();
+    if (error) throw error;
+    const session = data && data.session;
+    if (!session || !session.access_token) {
+      window.location.replace("/");
+      return;
+    }
+
+    const response = await fetch("/api/creator/claim-preview", {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer " + session.access_token,
+        Accept: "application/json"
+      },
+      cache: "no-store"
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok || !payload.ok || payload.match !== "single" ||
+        !payload.candidate || payload.candidate.id !== storedId) {
+      window.location.replace("/");
+      return;
+    }
+
+    const creator = payload.candidate;
+    if (!creator.kin || !creator.name) {
+      window.location.replace("/");
+      return;
+    }
+
+    openCreatorSpace(creator.kin, {
+      id: creator.id,
+      name: creator.name,
+      email: String(session.user && session.user.email || "").trim().toLowerCase(),
+      kin: creator.kin,
+      createdAt: creator.createdAt || Date.now()
+    });
+  } catch (error) {
+    console.error("Secure Creator Space restore failed:", error);
+    window.location.replace("/");
+  }
 })();
