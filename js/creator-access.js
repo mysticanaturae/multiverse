@@ -28,7 +28,6 @@
     localStorage.setItem("blinkitaCreatorId", creator.id);
     localStorage.setItem("blinkitaCreatorKin", String(creator.kin));
     localStorage.setItem("blinkitaCreatorName", creator.name || "Creator");
-    localStorage.setItem("blinkitaCreatorEmail", normalizedEmail(creator.email));
     localStorage.setItem("blinkitaCreatorCreatedAt", String(Number(creator.createdAt) || Date.now()));
   }
 
