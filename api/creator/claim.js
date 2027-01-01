@@ -87,14 +87,32 @@ module.exports = async function handler(req, res) {
       if (privateRecord.supabaseUserId !== user.id || !privateRecord.creatorId) {
         return res.status(409).json({ ok: false, error: "Ta BLINKITA račun že ima drugače povezano Creator identiteto." });
       }
+      const publicRecord = {
+        name: String(privateRecord.name || "Creator").slice(0, 120),
+        kin: Number(privateRecord.kin) || null,
+        kinSystem: privateRecord.kinSystem || "Traditional Maya Tzolk'in",
+        correlation: privateRecord.correlation || null,
+        calculationVersion: privateRecord.calculationVersion || null,
+        createdAt: Number(privateRecord.createdAt) || Date.now()
+      };
+      const publicResponse = await fetch(
+        DATABASE_URL + "/publicUsers/" + encodeURIComponent(privateRecord.creatorId) + ".json",
+        {
+          method: "PUT",
+          headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+          body: JSON.stringify(publicRecord)
+        }
+      );
+      if (!publicResponse.ok) throw new Error("Public Creator profile could not be synchronized");
+
       return res.status(200).json({
         ok: true,
         claimed: true,
         creator: {
           id: String(privateRecord.creatorId),
-          name: String(privateRecord.name || "Creator").slice(0, 120),
-          kin: Number(privateRecord.kin) || null,
-          createdAt: Number(privateRecord.createdAt) || null
+          name: publicRecord.name,
+          kin: publicRecord.kin,
+          createdAt: publicRecord.createdAt
         }
       });
     }
