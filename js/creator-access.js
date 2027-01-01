@@ -138,59 +138,90 @@
   }
 
   /*
-   * Capture the registration submit before the main app handler.
-   * If this email already exists, offer the existing space instead
-   * of creating a second Firebase record.
+   * Registration requires a confirmed BLINKITA session.
+   * Duplicate detection is performed by the authenticated server endpoint.
    */
   if (form) {
     form.addEventListener("submit", async function (event) {
-      const emailField = document.getElementById("email");
-      const email = normalizedEmail(emailField && emailField.value);
-
-      if (!email || form.dataset.allowSubmit === "true") {
-        if (form.dataset.allowSubmit === "true") form.dataset.allowSubmit = "";
+      if (form.dataset.allowSubmit === "true") {
+        form.dataset.allowSubmit = "";
         return;
       }
 
       event.preventDefault();
       event.stopImmediatePropagation();
 
+      const emailField = document.getElementById("email");
+      const email = normalizedEmail(emailField && emailField.value);
       const submitButton = form.querySelector('button[type="submit"]');
+      const result = document.getElementById("resultMessage");
       if (submitButton) submitButton.disabled = true;
 
       try {
-        const matches = await findCreatorsByEmail(email);
-        if (matches.length) {
-          const existing = matches[0];
-          const result = document.getElementById("resultMessage");
-          if (!result) return;
+        if (!window.YOUNIQUE || !window.YOUNIQUE.client) {
+          throw new Error("BLINKITA prijavni modul se ni naložil. Osveži stran.");
+        }
+        const { data, error } = await window.YOUNIQUE.client().auth.getSession();
+        if (error) throw error;
+        const session = data && data.session;
+        if (!session || !session.access_token) {
+          throw new Error("Pred ustvarjanjem Creator Space-a najprej poveži svoj BLINKITA račun v razdelku MY STAR ORIGIN.");
+        }
 
-          result.style.display = "block";
-          result.innerHTML = "";
+        const verifiedEmail = normalizedEmail(session.user && session.user.email);
+        if (!verifiedEmail || verifiedEmail !== email) {
+          throw new Error("E-pošta v Creator obrazcu se mora ujemati s potrjenim e-poštnim naslovom tvojega BLINKITA računa.");
+        }
 
-          const heading = document.createElement("strong");
-          heading.textContent = "Ta e-poštni naslov že ima Creator Space.";
-          const detail = document.createElement("p");
-          detail.textContent = "Tvoj obstoječi Creator Portal: " + existing.kin;
-          const button = document.createElement("button");
-          button.id = "existingCreatorButton";
-          button.className = "creator-access-button creator-access-primary";
-          button.type = "button";
-          button.textContent = "ENTER MY CREATOR SPACE";
+        const response = await fetch("/api/creator/claim-preview", {
+          method: "POST",
+          headers: {
+            Authorization: "Bearer " + session.access_token,
+            Accept: "application/json"
+          },
+          cache: "no-store"
+        });
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok || !payload.ok) {
+          throw new Error(payload.error || "Obstoječega Creator zapisa trenutno ni mogoče preveriti.");
+        }
 
-          result.append(heading, detail, button);
-          button.addEventListener("click", () => openCreatorSpace(existing));
+        if (payload.match === "multiple") {
+          throw new Error("Za ta račun obstaja več starih Creator zapisov. Pred ustvarjanjem novega je potrebna ročna razjasnitev.");
+        }
+
+        if (payload.match === "single") {
+          const existing = payload.candidate;
+          if (!existing || !existing.kin) {
+            throw new Error("Obstoječi Creator zapis potrebuje ročno preverjanje podpore.");
+          }
+          if (result) {
+            result.style.display = "block";
+            result.replaceChildren();
+            const heading = document.createElement("strong");
+            heading.textContent = "Ta BLINKITA račun že ima Creator Space.";
+            const detail = document.createElement("p");
+            detail.textContent = "Tvoj obstoječi Creator Portal: " + existing.kin;
+            const button = document.createElement("button");
+            button.className = "creator-access-button creator-access-primary";
+            button.type = "button";
+            button.textContent = "ENTER MY CREATOR SPACE";
+            result.append(heading, detail, button);
+            button.addEventListener("click", function () {
+              rememberCreator({ ...existing, email: verifiedEmail });
+              window.location.href = "/creator-space";
+            });
+          }
           return;
         }
 
         form.dataset.allowSubmit = "true";
         form.requestSubmit();
       } catch (error) {
-        console.error("Duplicate Creator check failed:", error);
-        const result = document.getElementById("resultMessage");
+        console.error("Authenticated Creator registration check failed:", error);
         if (result) {
           result.style.display = "block";
-          result.textContent = "Pred ustvarjanjem Creator Space-a trenutno ne morem preveriti obstoječega zapisa. Poskusi znova.";
+          result.textContent = error.message || "Pred ustvarjanjem Creator Space-a trenutno ne morem preveriti računa.";
         }
       } finally {
         if (submitButton) submitButton.disabled = false;
