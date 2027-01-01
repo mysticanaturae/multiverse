@@ -62,14 +62,27 @@ module.exports = async function handler(req, res) {
     }
 
     const accessToken = await getAccessToken(account);
-    const response = await fetch(DATABASE_URL + "/users.json", {
-      headers: { Authorization: "Bearer " + accessToken },
-      cache: "no-store"
-    });
-    if (!response.ok) throw new Error("Creator directory could not be read");
-    const records = await response.json();
+    const [legacyResponse, publicResponse] = await Promise.all([
+      fetch(DATABASE_URL + "/users.json", {
+        headers: { Authorization: "Bearer " + accessToken },
+        cache: "no-store"
+      }),
+      fetch(DATABASE_URL + "/publicUsers.json", {
+        headers: { Authorization: "Bearer " + accessToken },
+        cache: "no-store"
+      })
+    ]);
+    if (!legacyResponse.ok || !publicResponse.ok) {
+      throw new Error("Creator directory could not be read");
+    }
+    const [legacyRecords, publicRecords] = await Promise.all([
+      legacyResponse.json(),
+      publicResponse.json()
+    ]);
 
-    const creators = Object.entries(records || {}).map(([id, record]) => ({
+    // New public records take precedence if an ID ever overlaps.
+    const merged = { ...(legacyRecords || {}), ...(publicRecords || {}) };
+    const creators = Object.entries(merged).map(([id, record]) => ({
       id,
       name: String(record && record.name || "Creator").slice(0, 120),
       kin: Number(record && record.kin) || 1,
