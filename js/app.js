@@ -3,39 +3,6 @@
 ========================================================= */
 
 /* =========================================================
-   FIREBASE
-========================================================= */
-
-const firebaseConfig = {
-
-  apiKey:
-    "AIzaSyAzFej1wNz-erdMtOPNA9DyCrSUYKXLLX8",
-
-  authDomain:
-    "galakticni-metulj.firebaseapp.com",
-
-  databaseURL:
-    "https://galakticni-metulj-default-rtdb.firebaseio.com",
-
-  projectId:
-    "galakticni-metulj",
-
-  storageBucket:
-    "galakticni-metulj.firebasestorage.app",
-
-  messagingSenderId:
-    "283714253337",
-
-  appId:
-    "1:283714253337:web:f0cf973fb36ef1ce9c3088"
-};
-
-
-firebase.initializeApp(firebaseConfig);
-
-const db = firebase.database();
-
-/* =========================================================
    COLOR SYSTEM
 ========================================================= */
 
