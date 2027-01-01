@@ -744,32 +744,7 @@ function showResultMessage(
   resultMessageEl.appendChild(document.createElement("br"));
   resultMessageEl.appendChild(enterButton);
 
-  setTimeout(
-    () => {
-
-      resultMessageEl.style.transition =
-        "opacity .8s ease";
-
-      resultMessageEl.style.opacity =
-        "0";
-
-
-      setTimeout(
-        () => {
-
-          resultMessageEl.style.display =
-            "none";
-
-          resultMessageEl.style.opacity =
-            "1";
-
-        },
-        900
-      );
-
-    },
-    10000
-  );
+  // Keep the registration result and Creator Space entry button visible until the user acts.
 
 }
 
