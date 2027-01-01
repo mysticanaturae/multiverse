@@ -82,6 +82,7 @@ module.exports = async function handler(req, res) {
     if (!privateResponse.ok) throw new Error("Private Creator profile could not be read");
     const privateRecord = await privateResponse.json();
     const etag = privateResponse.headers.get("etag");
+    if (!etag) throw new Error("Firebase did not provide a concurrency ETag");
 
     if (privateRecord) {
       if (privateRecord.supabaseUserId !== user.id || !privateRecord.creatorId) {
