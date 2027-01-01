@@ -286,52 +286,36 @@ const userList =
 const users = [];
 
 
-db.ref("users").on(
-  "child_added",
-  snap => {
+async function loadPublicCreators() {
+  try {
+    const response = await fetch("/api/creator/public", {
+      method: "GET",
+      headers: { Accept: "application/json" },
+      cache: "no-store"
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok || !payload.ok || !Array.isArray(payload.creators)) {
+      throw new Error(payload.error || "Creator directory unavailable");
+    }
 
-    const data =
-      snap.val();
-
-    if (!data) return;
-
-
-    const user = {
-
-      id: snap.key,
-
-      name:
-        data.name || "Creator",
-
-      kin:
-        Number(data.kin) || 1,
-
-      kinSystem: data.kinSystem || null,
-      correlation: data.correlation || null,
-      calculationVersion: data.calculationVersion || null
-
-    };
-
-
-    users.push(user);
-
-    users.sort(
-      (a,b) => a.kin - b.kin
-    );
-
-
-    totalCreators =
-      users.length;
-
-
+    users.splice(0, users.length, ...payload.creators);
+    users.sort((a, b) => Number(a.kin) - Number(b.kin));
+    totalCreators = Number(payload.count) || users.length;
     renderUserList();
-
-    highlightKin(user.kin);
-
+    users.forEach(user => highlightKin(user.kin));
     updateStats();
-
+    if (creatorCountEl) creatorCountEl.textContent = totalCreators;
+    return users;
+  } catch (error) {
+    console.error("Public Creator directory:", error);
+    if (userList) {
+      userList.innerHTML = "<li>Seznam Creatorjev trenutno ni na voljo.</li>";
+    }
+    return [];
   }
-);
+}
+
+const creatorDirectoryPromise = loadPublicCreators();
 
 
 function isTraditionalRecord(user) {
@@ -493,50 +477,26 @@ function openKinModal(kin) {
   `;
 
 
-  modalNames.innerHTML =
-    "<li>nalaganje…</li>";
+  modalNames.innerHTML = "<li>nalaganje…</li>";
 
+  creatorDirectoryPromise.then(directory => {
+    modalNames.innerHTML = "";
+    const matches = directory.filter(user => Number(user.kin) === Number(kin));
 
-  db.ref("users")
-    .orderByChild("kin")
-    .equalTo(kin)
-    .once(
-      "value",
-      snap => {
+    if (!matches.length) {
+      modalNames.innerHTML = "<li>Ta portal še čaka na Creatorja.</li>";
+      return;
+    }
 
-        modalNames.innerHTML = "";
-
-
-        if (!snap.exists()) {
-
-          modalNames.innerHTML =
-            "<li>Ta portal še čaka na Creatorja.</li>";
-
-          return;
-
-        }
-
-
-        Object.values(
-          snap.val()
-        ).forEach(user => {
-
-          const li =
-            document.createElement("li");
-
-          const systemLabel = isTraditionalRecord(user)
-            ? "Tradicionalni GMT 584283"
-            : "zgodovinska dodelitev";
-
-          li.textContent =
-            `${user.name} · ${systemLabel}`;
-
-          modalNames.appendChild(li);
-
-        });
-
-      }
-    );
+    matches.forEach(user => {
+      const li = document.createElement("li");
+      const systemLabel = isTraditionalRecord(user)
+        ? "Tradicionalni GMT 584283"
+        : "zgodovinska dodelitev";
+      li.textContent = `${user.name} · ${systemLabel}`;
+      modalNames.appendChild(li);
+    });
+  });
 
 }
 
@@ -642,6 +602,8 @@ document.getElementById(
     const creatorRef = db.ref("users").push();
     try {
       await creatorRef.set(creatorRecord);
+
+      await loadPublicCreators();
     } catch (error) {
       console.error("Creator registration failed:", error);
       alert("Creator Space trenutno ni bilo mogoče shraniti. Tvoji podatki niso bili potrjeni. Poskusi znova.");
@@ -798,29 +760,6 @@ document.addEventListener(
         "none";
 
     }
-
-  }
-);
-
-
-/* =========================================================
-   FIREBASE VALUE LISTENER
-
-   This gives us an authoritative total creator count.
-========================================================= */
-
-db.ref("users").on(
-  "value",
-  snapshot => {
-
-    const count =
-      snapshot.numChildren();
-
-    totalCreators =
-      count;
-
-    creatorCountEl.textContent =
-      count;
 
   }
 );
