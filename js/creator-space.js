@@ -75,11 +75,6 @@ function openCreatorSpace(
   );
 
   localStorage.setItem(
-    "blinkitaCreatorEmail",
-    currentCreator.email
-  );
-
-  localStorage.setItem(
     "blinkitaCreatorCreatedAt",
     currentCreator.createdAt
   );
