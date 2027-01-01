@@ -628,7 +628,7 @@ window.showResultMessage =
             openCreatorSpace(kin, {
               id: creatorData.id || localStorage.getItem("blinkitaCreatorId") || "",
               name,
-              email: creatorData.email || localStorage.getItem("blinkitaCreatorEmail") || "",
+              email: creatorData.email || "",
               kin,
               createdAt
             });
