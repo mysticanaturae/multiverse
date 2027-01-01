@@ -1,0 +1,61 @@
+# Multiverse Creator security and registration test plan
+
+Run this checklist against a Vercel Preview deployment for the branch
+`feature/multiverse-shared-profile`. Do not apply production Firebase rules until
+all checks pass and every other app using this Firebase project has been reviewed.
+
+## Tzolk'in calculation regression vectors
+
+The browser and server calculations must use Traditional Maya Tzolk'in,
+GMT 584283, with the anchor `2026-10-10 = Kin 1`.
+
+| Birth date | Expected Kin |
+| --- | ---: |
+| 2012-12-21 | 160 |
+| 2026-10-10 | 1 |
+| 2026-10-11 | 2 |
+| 2027-06-26 | 260 |
+| 2027-06-27 | 1 |
+
+Invalid dates such as `2027-02-30` must be rejected by the server.
+
+## Registration and identity
+
+- [ ] Logged-out visitor cannot create a Creator.
+- [ ] Unconfirmed BLINKITA email cannot create or claim a Creator.
+- [ ] Form email must match the authenticated BLINKITA account.
+- [ ] Missing privacy consent is rejected server-side.
+- [ ] New Creator is written to `privateUsers/<supabase-user-id>` and `publicUsers/<creator-id>`.
+- [ ] Private record contains email, birth date, BLINKITA UID, consent timestamp.
+- [ ] Public record contains only name, Kin, Tzolk'in metadata, and creation date.
+- [ ] Repeating registration does not create a second Creator.
+- [ ] Two simultaneous registration requests cannot overwrite each other's Creator identity.
+
+## Legacy claim and Creator Space
+
+- [ ] One matching legacy record can be claimed by its verified BLINKITA email.
+- [ ] Multiple unclaimed legacy matches are not auto-selected.
+- [ ] A previously claimed private profile remains accessible even if duplicate legacy records exist.
+- [ ] Repeating claim synchronizes the public profile without creating another private profile.
+- [ ] A different BLINKITA UID cannot read or claim another user's private profile.
+- [ ] Editing localStorage Creator ID or Kin does not grant access.
+- [ ] Direct visit to `/creator-space` without a valid session redirects to the public page.
+- [ ] A valid session opens only the Creator ID linked to that authenticated user.
+
+## Public directory and privacy
+
+- [ ] Public directory includes legacy and new public Creator profiles.
+- [ ] API response never includes email, birth date, Supabase UID, or consent timestamp.
+- [ ] Browser no longer loads Firebase SDK or reads `/users` directly.
+- [ ] Creator names and all 260 portal numbers remain visible.
+- [ ] Existing legacy records remain unchanged.
+
+## Firebase rules cutover
+
+Only after the checks above pass, review every application connected to the same
+Firebase Realtime Database. Then apply the target rules in
+`firebase-rules-multiverse-target.md` and repeat the public directory,
+registration, claim, and Creator Space tests.
+
+Do not delete `/users` as part of the rules cutover. Back up and clean up legacy
+records only as a separate, verified operation.
