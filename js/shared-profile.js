@@ -111,7 +111,7 @@
       if (error) throw error;
       form.hidden = false;
       signOutButton.hidden = true;
-      originLink.hidden = true;
+      originLink.hidden = false;
       nameInput.readOnly = false;
       birthInput.readOnly = false;
       nameInput.removeAttribute("aria-readonly");
