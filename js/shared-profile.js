@@ -12,6 +12,7 @@
   const nameInput = document.getElementById("name");
   const birthInput = document.getElementById("birthdate");
   const originLink = document.getElementById("multiverseMyStarOriginLink");
+  let manualProfileDraft = null;
   if (!panel || !status || !form || !nameInput || !birthInput) return;
 
   function setStatus(message, type) {
@@ -23,6 +24,9 @@
     connectButton.textContent = busy ? "POVEZOVANJE ..." : "POVEŽI BLINKITA RAČUN";
   }
   function showConnected(profile) {
+    if (manualProfileDraft === null) {
+      manualProfileDraft = { name: nameInput.value, birthdate: birthInput.value };
+    }
     const birthDate = String(profile.birth_date || "");
     if (!/^\d{4}-\d{2}-\d{2}$/.test(birthDate)) {
       throw new Error("Rojstni datum v MY STAR ORIGIN ni veljavno shranjen.");
@@ -116,9 +120,10 @@
       birthInput.readOnly = false;
       nameInput.removeAttribute("aria-readonly");
       birthInput.removeAttribute("aria-readonly");
-      nameInput.value = "";
-      birthInput.value = "";
-      setStatus("Odjavljena si iz skupnega BLINKITA računa. S tem se odjavi tudi dostop do Creator Space-a. Za nadaljevanje se ponovno prijavi; rojstni podatki v MY STAR ORIGIN ostanejo shranjeni.", "info");
+      nameInput.value = manualProfileDraft ? manualProfileDraft.name : "";
+      birthInput.value = manualProfileDraft ? manualProfileDraft.birthdate : "";
+      manualProfileDraft = null;
+      setStatus("Odjavljena si iz skupnega BLINKITA računa. S tem se odjavi tudi dostop do Creator Space-a. Ročni vnos je obnovljen; za nadaljevanje se ponovno prijavi. Rojstni podatki v MY STAR ORIGIN ostanejo shranjeni.", "info");
     } catch (error) {
       setStatus(error.message || "Odjava ni uspela.", "error");
     }
