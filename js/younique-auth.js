@@ -5,7 +5,7 @@
 
     function selectedPlanQuery() {
         const plan = new URLSearchParams(window.location.search).get("plan");
-        return ["BASIC", "PREMIUM", "VIP"].includes(plan)
+        return ["BASIC", "ADVANCED", "PREMIUM", "VIP"].includes(plan)
             ? "?plan=" + encodeURIComponent(plan)
             : "";
     }
