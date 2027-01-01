@@ -31,6 +31,16 @@ Invalid dates such as `2027-02-30` must be rejected by the server.
 - [ ] Manual name and birth-date values entered before linking are restored after sign-out.
 - [ ] Birth data remains stored in MY STAR ORIGIN after signing out of Multiverse.
 
+## BLINKITA membership handoff
+
+- [ ] Login and registration preserve the selected `BASIC` plan query.
+- [ ] Login and registration preserve the selected `ADVANCED` plan query.
+- [ ] Login and registration preserve the selected `PREMIUM` plan query.
+- [ ] Login and registration preserve the selected `VIP` plan query.
+- [ ] Unknown plan values are not forwarded.
+- [ ] Creator identity/session validation is not treated as proof of paid membership.
+- [ ] Any future paid-feature gate verifies the current membership server-side; it must not trust a browser query parameter or localStorage.
+
 ## Registration and identity
 
 - [ ] Logged-out visitor cannot create a Creator.
