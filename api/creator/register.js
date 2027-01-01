@@ -18,7 +18,7 @@ function signAssertion(account) {
   const head = b64url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
   const claims = b64url(JSON.stringify({
     iss: account.client_email,
-    scope: "https://www.googleapis.com/auth/firebase.database",
+    scope: "https://www.googleapis.com/auth/firebase.database https://www.googleapis.com/auth/userinfo.email",
     aud: TOKEN_URL, iat: now, exp: now + 300
   }));
   const unsigned = head + "." + claims;
