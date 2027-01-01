@@ -168,10 +168,9 @@ const creatorSpaceClose =
 
 if (creatorSpaceClose) {
 
-  creatorSpaceClose.addEventListener(
-    "click",
-    closeCreatorSpace
-  );
+  creatorSpaceClose.addEventListener("click", function () {
+    window.location.href = "/";
+  });
 
 }
 
