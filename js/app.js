@@ -588,7 +588,7 @@ document.getElementById(
     const email =
       document.getElementById(
         "email"
-      ).value.trim();
+      ).value.trim().toLowerCase();
 
 
     const birthdate =
