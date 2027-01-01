@@ -39,6 +39,9 @@ Invalid dates such as `2027-02-30` must be rejected by the server.
 - [ ] Login and registration preserve the selected `VIP` plan query.
 - [ ] Unknown plan values are not forwarded.
 - [ ] Creator identity/session validation is not treated as proof of paid membership.
+- [ ] A `?plan=PREMIUM` or other plan query alone grants no paid feature.
+- [ ] A signed-in user with no active membership cannot access any future paid-only endpoint or data by editing query parameters or localStorage.
+- [ ] Pending, expired, cancelled, or unknown membership states fail closed until the authoritative membership service confirms access.
 - [ ] Any future paid-feature gate verifies the current membership server-side; it must not trust a browser query parameter or localStorage.
 
 ## Registration and identity
